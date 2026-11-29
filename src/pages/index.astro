@@ -14,12 +14,28 @@ const aboutParts = d.about.text.split(/(1996|2005)/);
 let wIdx = 0;
 const aboutWords = aboutParts.flatMap((t, i) => t.split(/(\s+)/).filter(Boolean).map((w) => (/^\s+$/.test(w) ? { sp: true } : { w, hl: i % 2 === 1, i: wIdx++ })));
 const titleWords = d.about.title.split(' ');
+// "30 Years of …" is set as a big rolling number beside two lines of text
+const lead = d.hero.title.match(/^(\d+)\s+([\s\S]+)$/);
+const leadDigits = lead ? lead[1].split('').map(Number) : [];
+const heroLines = (lead ? lead[2] : d.hero.title).split('\n');
 let sIdx = 0;
 const subTokens = d.hero.subtitle.split(/(\s+)/).filter(Boolean).map((t) => (/^\s+$/.test(t) ? { sp: t } : { w: t, i: sIdx++ }));
 // Real image sizes, so every poster reserves its space before it loads (no empty or jumping carousel)
 const posters = await Promise.all(d.record.posters.filter((p) => p.image).map(async (p) => {
   try { const m = await sharp('public' + p.image).metadata(); return { ...p, w: m.width, h: m.height }; } catch { return { ...p, w: 480, h: 640 }; }
 }));
+// Six drifting columns; the first three (the phone view) already cover every poster
+const wallCols = posters.length ? [0, 6, 12, 3, 9, 15].map((start) => Array.from({ length: 6 }, (_, k) => posters[(start + k) % posters.length])) : [];
+// Light trails traced over the streaks already in this photo; skipped if the hero image changes
+const trails = !d.hero.video && d.hero.image === '/images/hero-bg-prev.jpg' ? [
+  { d: 'M575 414 C450 428 340 462 303 502 C284 524 286 542 297 558', c: '#cfe4ff', t: 2.8, w: 0 },
+  { d: 'M556 422 C440 446 345 478 327 515 C316 548 352 574 400 599', c: '#ffffff', t: 3.4, w: 1.1 },
+  { d: 'M940 384 C800 384 690 400 655 430 C634 458 680 486 757 514', c: '#ff5a4d', t: 3.1, w: .5 },
+  { d: 'M890 389 C770 392 700 410 674 436 C666 458 700 478 758 501', c: '#ffc36b', t: 3.9, w: 1.8 },
+  { d: 'M140 312 C500 322 900 335 1180 352 C1380 366 1520 388 1521 414 C1515 440 1460 459 1385 468', c: '#ffd08a', t: 5.2, w: .3 },
+  { d: 'M150 318 C500 330 880 345 1180 365 C1360 380 1495 397 1496 416 C1490 436 1440 452 1375 462', c: '#ff6a55', t: 6.1, w: 2.6 },
+  { d: 'M2000 780 C1950 765 1910 752 1874 740', c: '#ff4438', t: 1.6, w: .8 },
+] : [];
 const hub = (id) => map.hubs.find((h) => h.id === id);
 const hq = hub('hq');
 const curve = (a, b, k = 0.2) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y; return `M${a.x} ${a.y} Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${b.x} ${b.y}`; };
@@ -39,6 +55,18 @@ const crossBorder = ['Singapore', 'Thailand'];
         {d.hero.imageMobile && <source media="(max-width: 1023px)" srcset={d.hero.imageMobile} />}
         <img src={d.hero.image} alt="Kasi Transport trucks at night" class="hero-bg h-full w-full object-cover object-[92%_40%] lg:object-[50%_80%]" fetchpriority="high" />
       </picture>
+      {trails.length > 0 && (
+        <div class="hero-bg trail-wrap pointer-events-none absolute inset-0" aria-hidden="true">
+          <svg id="hero-trails" class="absolute" viewBox="0 0 2000 1119" preserveAspectRatio="none" fill="none">
+            {trails.map((r) => (
+              <g style={`--t:${r.t}s;--w:-${r.w}s;color:${r.c}`}>
+                <path class="trail trail-glow" d={r.d} />
+                <path class="trail trail-core" d={r.d} />
+              </g>
+            ))}
+          </svg>
+        </div>
+      )}
       {d.hero.video && (
         <video id="hero-video" class="hero-video absolute inset-0 h-full w-full object-cover object-[92%_40%] opacity-0 transition-opacity duration-1000 lg:object-[50%_80%]" autoplay muted loop playsinline preload="auto" poster={d.hero.image} aria-hidden="true">
           {d.hero.videoMobile && <source src={d.hero.videoMobile} media="(max-width: 1023px)" />}
@@ -49,6 +77,7 @@ const crossBorder = ['Singapore', 'Thailand'];
     <div class="absolute inset-0 -z-10" style="background:radial-gradient(ellipse 68% 70% at 2% 100%, rgba(5,14,46,.94) 0%, rgba(5,14,46,.88) 25%, rgba(5,14,46,.72) 45%, rgba(5,14,46,.45) 65%, rgba(5,14,46,.17) 82%, transparent 100%)"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-[22%] bg-gradient-to-t from-[#050e2e]/20 to-transparent"></div>
     <div class="absolute inset-x-0 top-0 -z-10 h-[20%] bg-gradient-to-b from-[#050e2e]/30 to-transparent"></div>
+    <div class="hero-grade pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
     <div id="hero-shade" class="absolute inset-0 -z-10 bg-[#050b1f] opacity-0"></div>
     <div id="hero-scrim" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden lg:block" style="background:radial-gradient(ellipse 58% 36% at 50% 50%,rgba(5,11,31,.5) 0%,rgba(5,11,31,.32) 50%,rgba(5,11,31,.1) 80%,transparent 100%)"></div>
 
@@ -59,20 +88,29 @@ const crossBorder = ['Singapore', 'Thailand'];
           <span class="hp-eline h-[3px] w-10 bg-white shadow-[0_1px_6px_rgba(0,0,0,0.35)] lg:w-16"></span>
           <span class="hp-etext font-display whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.26em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45),0_0_2px_rgba(0,0,0,0.3)] sm:text-[12px] sm:tracking-[0.32em] lg:text-[13px]">{d.hero.eyebrow}</span>
         </div>
-        <h1 id="hero-h1" class="w-fit max-w-[86vw] text-[clamp(1.6rem,7.2vw,3.3rem)] font-bold uppercase leading-[1.12] tracking-[0.005em] sm:max-w-[34rem] lg:max-w-[62vw] lg:text-[clamp(2.2rem,3.7vw,4.6rem)] [text-shadow:0_2px_24px_rgba(5,11,31,.7),0_0_2px_rgba(5,11,31,.35)] will-change-transform">
-          {d.hero.title.split('\n').map((line, li, arr) => {
-            const before = arr.slice(0, li).join(' ').split(' ').filter(Boolean).length;
-            return (
-              <span class="block">
-                {line.split(' ').map((w, wi) => (
-                  <span class="mask-word"><span class="mask-word-inner" style={`--i:${before + wi}`}>{w}</span></span>
-                ))}
-              </span>
-            );
-          })}
+        <h1 id="hero-h1" aria-label={d.hero.title.replace('\n', ' ')} class="hero-lock w-fit font-medium [text-shadow:0_2px_24px_rgba(5,11,31,.7),0_0_2px_rgba(5,11,31,.35)] will-change-transform">
+          {lead && (
+            <span class="hero-num" aria-hidden="true">
+              {leadDigits.map((n, i) => (
+                <span class="odo"><span class="odo-col" style={`--n:${10 + n};--k:${i}`}>{Array.from({ length: 11 + n }, (_, v) => <span>{v % 10}</span>)}</span></span>
+              ))}
+            </span>
+          )}
+          <span class="hero-lines" aria-hidden="true">
+            {heroLines.map((line, li, arr) => {
+              const before = arr.slice(0, li).join(' ').split(' ').filter(Boolean).length;
+              return (
+                <span class="block whitespace-nowrap">
+                  {line.split(' ').map((w, wi) => (
+                    <span class="mask-word"><span class="mask-word-inner" style={`--i:${before + wi}`}>{w}</span></span>
+                  ))}
+                </span>
+              );
+            })}
+          </span>
         </h1>
         <p id="hero-sub" class="hero-in hp-step mt-4 whitespace-pre-line max-w-[78vw] sm:max-w-[28rem] text-[13.5px] leading-relaxed text-white/90 sm:text-base lg:max-w-[48vw] lg:leading-[1.55] lg:[font-size:clamp(15px,1.15vw,19px)]" style="--d:1.6s">{subTokens.map((o) => (o.sp ? o.sp : <span class="hp-w" style={`--i:${o.i}`}>{o.w}</span>))}</p>
-        <div id="hero-cta" class="hero-in hp-step mt-6 flex flex-wrap items-center gap-3 lg:absolute lg:bottom-12 lg:right-20 lg:mt-0" style="--d:1.9s">
+        <div id="hero-cta" class="hero-in hp-step mt-6 flex flex-wrap items-center gap-3 min-[1360px]:absolute min-[1360px]:bottom-12 min-[1360px]:right-20 min-[1360px]:mt-0" style="--d:1.9s">
           <a href={`https://wa.me/${d.site.phoneHref.replace('+', '')}?text=${encodeURIComponent(d.hero.waText)}`} target="_blank" rel="noopener" data-cta="hero-whatsapp" style="--i:0" class="hp-btn btn bg-white text-[#0a1748] hover:bg-white/90"><Icon name="whatsapp" size={18} /> {d.hero.ctaPrimary}</a>
           <a href="#contact" data-quote data-cta="hero-quote" style="--i:1" class="hp-btn btn hero-wa border border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20">{d.hero.ctaSecondary} <Icon name="arrow" size={18} /></a>
         </div>
@@ -85,38 +123,72 @@ const crossBorder = ['Singapore', 'Thailand'];
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, mq = window.matchMedia('(min-width: 1024px)');
         if (hv) { hv.addEventListener('playing', function () { hv.style.opacity = '1'; }); if (reduce) hv.remove(); }
         function clamp(v) { return Math.min(1, Math.max(0, v)); }
-        function ease(t) { return 1 - Math.pow(1 - t, 3); }
-        var pin = false, span = 1, dx = 0, dy = 0, s0 = 1.5, tick = false;
+        var pin = false, tick = false, started = false, lastW = 0;
+        // Before the intro plays: headline large in the centre. The photo itself stays still.
         function setup() {
-          var vh = window.innerHeight, vw = window.innerWidth;
-          wrap.style.height = ''; hero.classList.remove('hp-on', 'hp-s1', 'hp-s2', 'hp-s3'); h1.style.transform = ''; h1.classList.remove('hp-ready');
-          pin = !reduce && mq.matches; if (!pin) { h1.classList.add('hp-ready'); return; }
-          wrap.style.height = Math.round(vh * (vw < 1024 ? 2.2 : 2.7)) + 'px'; span = Math.max(1, wrap.offsetHeight - vh);
+          var vh = window.innerHeight, vw = window.innerWidth; lastW = vw;
+          h1.style.transition = 'none'; h1.style.transform = '';
+          pin = !reduce && mq.matches;
+          if (!pin || started) { // phones, reduced motion, or resized after the intro: show the finished layout
+            hero.classList.remove('hp-on', 'hp-s1', 'hp-s2', 'hp-s3'); if (scrim) scrim.style.opacity = '0';
+            h1.classList.add('hp-ready'); render(); return;
+          }
           hero.classList.add('hp-on');
           var hr = hero.getBoundingClientRect(), r = h1.getBoundingClientRect(), rel = r.top - hr.top;
-          dx = vw / 2 - (r.left + r.width / 2); dy = vh / 2 - (rel + r.height / 2);
-          s0 = Math.max(1, Math.min(1.7, (vw * 0.86) / r.width));
+          var dx = vw / 2 - (r.left + r.width / 2), dy = vh / 2 - (rel + r.height / 2);
+          var s0 = Math.max(1, Math.min(1.6, (vw * 0.86) / r.width, (vh * 0.5) / r.height));
+          h1.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + s0.toFixed(4) + ')';
+          if (scrim) scrim.style.opacity = '1';
           h1.classList.add('hp-ready'); render();
         }
         function render() {
           tick = false; var y = window.scrollY, vh = window.innerHeight;
           // as the hero leaves the screen its contents trail behind the page, so it lifts away softly
-          var away = clamp((y - (pin ? span : 0)) / vh), trailBg = away * vh * 0.3, trailTx = away * vh * 0.42;
-          if (pin) {
-            var p = clamp(y / span), mv = ease(clamp((p - 0.04) / 0.4));
-            h1.style.transform = 'translate3d(' + (dx * (1 - mv)).toFixed(1) + 'px,' + (dy * (1 - mv)).toFixed(1) + 'px,0) scale(' + (s0 + (1 - s0) * mv).toFixed(4) + ')';
-            if (scrim) scrim.style.opacity = (1 - mv).toFixed(3);
-            hero.classList.toggle('hp-s1', p > 0.34); hero.classList.toggle('hp-s2', p > 0.44); hero.classList.toggle('hp-s3', p > 0.58);
-            bg.style.transform = 'translate3d(0,' + trailBg.toFixed(1) + 'px,0) scale(' + (1.03 + 0.1 * p).toFixed(4) + ')';
-          } else if (!reduce) {
-            bg.style.transform = 'translate3d(0,' + trailBg.toFixed(1) + 'px,0) scale(1.03)';
+          var away = clamp(y / vh);
+          if (!reduce) {
+            bg.style.transform = 'translate3d(0,' + (away * vh * 0.3).toFixed(1) + 'px,0) scale(1.03)';
+            copy.style.transform = 'translate3d(0,' + (away * vh * 0.42).toFixed(1) + 'px,0)';
           }
-          if (!reduce) copy.style.transform = 'translate3d(0,' + trailTx.toFixed(1) + 'px,0)';
           if (hv) { var off = y > wrap.offsetHeight; if (off && !hv.paused) hv.pause(); else if (!off && hv.paused && !reduce) hv.play().catch(function () {}); }
         }
+        // Intro: hold, then one smooth browser-driven glide into place (no per-frame redraws, so nothing flickers)
+        function play() {
+          if (started) return; started = true;
+          if (!pin) return;
+          var quick = window.scrollY > 10, ms = quick ? 500 : 1800, ease = ms + 'ms cubic-bezier(.65,0,.2,1)';
+          h1.style.transition = 'transform ' + ease; if (scrim) scrim.style.transition = 'opacity ' + ease;
+          h1.style.transform = 'translate3d(0,0,0) scale(1)'; if (scrim) scrim.style.opacity = '0';
+          [['hp-s1', 0.55], ['hp-s2', 0.7], ['hp-s3', 0.95]].forEach(function (c) { setTimeout(function () { hero.classList.add(c[0]); }, ms * c[1]); });
+        }
+        function arm() {
+          var root = document.documentElement, go = function () { setTimeout(play, 1800); };
+          window.addEventListener('scroll', function () { if (window.scrollY > 10) play(); }, { passive: true });
+          if (window.scrollY > 10) return play();
+          if (!root.classList.contains('is-loading')) return go();
+          new MutationObserver(function (m, o) { if (!root.classList.contains('is-loading')) { o.disconnect(); go(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+        }
+        // keep the trails locked to the photo: reproduce its object-fit: cover crop
+        var tr = document.getElementById('hero-trails'), photo = hero.querySelector('img.hero-bg');
+        function fit() {
+          if (!tr || !photo) return;
+          var W = photo.offsetWidth, H = photo.offsetHeight, k = Math.max(W / 2000, H / 1119);
+          var pos = getComputedStyle(photo).objectPosition.split(' ').map(parseFloat);
+          tr.style.width = 2000 * k + 'px'; tr.style.height = 1119 * k + 'px';
+          tr.style.left = (W - 2000 * k) * pos[0] / 100 + 'px'; tr.style.top = (H - 1119 * k) * pos[1] / 100 + 'px';
+        }
+        window.addEventListener('resize', fit); window.addEventListener('load', fit); fit();
+        if (tr) tr.querySelectorAll('.trail').forEach(function (p) {
+          var L = p.getTotalLength(), period = Math.max(120, Math.min(420, L * 0.55)), dash = period * 0.45;
+          p.style.setProperty('--dash', dash + 'px'); p.style.setProperty('--gap', (period - dash) + 'px'); p.style.setProperty('--end', -period + 'px');
+          p.classList.add('is-run');
+        });
+        window.addEventListener('scroll', function () { if (tr) tr.classList.toggle('is-off', window.scrollY > wrap.offsetHeight); }, { passive: true });
         window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(render); } }, { passive: true });
-        window.addEventListener('resize', setup); window.addEventListener('load', setup);
+        window.addEventListener('resize', function () { if (window.innerWidth !== lastW) setup(); else render(); });
+        window.addEventListener('load', function () { if (!started) setup(); });
         setup();
+        // the preloader script runs after this one, so wait for the page to be parsed before watching it
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
       })();
     </script>
   </section>
@@ -155,13 +227,27 @@ const crossBorder = ['Singapore', 'Thailand'];
           </div>
         </div>
         <div class="ab-x mt-20 lg:mt-28" data-late style="--xd:0s">
-          <div class="grid grid-cols-2 border-y border-neutral-300 lg:grid-cols-4">
-            {d.stats.map((st, i) => (
-              <div data-stat class:list={['px-1 py-7 lg:px-8 lg:py-10', i % 2 === 1 && 'border-l border-neutral-300 pl-6', i > 1 && 'max-lg:border-t border-neutral-300', i > 0 && 'lg:border-l lg:border-neutral-300', i === 0 && 'lg:pl-0', i === 2 && 'max-lg:border-l-0 max-lg:pl-1']}>
-                <div class="font-display text-[clamp(2.6rem,5vw,4.8rem)] font-medium leading-none tracking-tight text-neutral-950">{st.count ? <><span aria-hidden="true"><span data-count={st.value}>{Number(st.value).toLocaleString('en-US')}</span>{st.suffix}</span><span class="sr-only">{Number(st.value).toLocaleString('en-US')}{st.suffix}</span></> : st.value}</div>
-                <div class="mt-3.5 max-w-[14rem] font-display text-sm leading-snug text-neutral-600 lg:text-[15px]">{st.label}</div>
-              </div>
-            ))}
+          <div class="kf">
+              <dl class="kf-row" tabindex="0" aria-label="Key figures">
+                {d.stats.map((st, i) => {
+                  const text = st.count ? Number(st.value).toLocaleString('en-US') : String(st.value);
+                  let k = 0;
+                  return (
+                    <div class="st">
+                      <dt class="st-label">{st.label}</dt>
+                      <dd class="st-num">
+                        <span class="sr-only">{text}{st.suffix}</span>
+                        <span class="st-digits" aria-hidden="true">
+                          {st.suffix && <span class="st-sep">{st.suffix}</span>}
+                          {text.split('').map((ch) => (/\d/.test(ch)
+                            ? <span class="odo"><span class="odo-col" style={`--n:${10 + Number(ch)};--k:${i * 0.6 + k++ * 0.5}`}>{Array.from({ length: 11 + Number(ch) }, (_, v) => <span>{v % 10}</span>)}</span></span>
+                            : <span class="st-sep">{ch}</span>))}
+                        </span>
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
           </div>
         </div>
       </div>
@@ -349,12 +435,12 @@ const crossBorder = ['Singapore', 'Thailand'];
     </section>
 
     <!-- COVERAGE -->
-    <section id="coverage" data-reveal class="relative isolate overflow-hidden bg-[#0b0d12] py-24 text-white lg:py-36">
+    <section id="coverage" data-reveal class="relative isolate overflow-hidden cov-colour py-24 text-white lg:py-36">
       <svg aria-hidden="true" viewBox={map.viewBox} class="pointer-events-none absolute -right-[8%] top-1/2 -z-10 hidden h-[112%] w-auto max-w-none -translate-y-1/2 lg:block" preserveAspectRatio="xMidYMid meet">
-        <g fill="#ffffff" opacity=".05">{map.states.map((st) => <path d={st.d} />)}</g>
+        <g fill="#ffffff" opacity=".06">{map.states.map((st) => <path d={st.d} />)}</g>
       </svg>
       <div class="container-x">
-        <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70"><span class="h-2 w-2 bg-white"></span>{d.coverage.tag}</span>
+        <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-[#7fa8ff]"><span class="h-2 w-2 bg-[#7fa8ff]"></span>{d.coverage.tag}</span>
         <div class="mt-6 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
           <h2 class="max-w-[12ch] font-display text-[clamp(2.4rem,5.2vw,4.8rem)] font-medium leading-[1.02] tracking-tight">{d.coverage.title}</h2>
           <div class="max-w-md lg:pb-2">
@@ -366,8 +452,8 @@ const crossBorder = ['Singapore', 'Thailand'];
         <div class="mt-20 border-t border-white/15 pt-10 lg:mt-28 lg:pt-14">
           <p class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">{d.coverage.bigIntro}</p>
           <div class="mt-5 flex flex-wrap items-baseline gap-x-4 font-display font-medium leading-none tracking-tight">
-            <span aria-hidden="true" class="text-[clamp(3rem,10.5vw,9.6rem)]"><span data-count={d.coverage.bigNumber}>{Number(d.coverage.bigNumber).toLocaleString('en-US')}</span>{d.coverage.bigSuffix}</span>
-            <span aria-hidden="true" class="text-[clamp(1.4rem,3vw,2.6rem)] text-white/50">{d.coverage.bigUnit}</span>
+            <span aria-hidden="true" class="cov-km text-[clamp(3rem,10.5vw,9.6rem)]"><span data-count={d.coverage.bigNumber}>{Number(d.coverage.bigNumber).toLocaleString('en-US')}</span>{d.coverage.bigSuffix}</span>
+            <span aria-hidden="true" class="text-[clamp(1.4rem,3vw,2.6rem)] text-[#7fa8ff]">{d.coverage.bigUnit}</span>
             <span class="sr-only">{Number(d.coverage.bigNumber).toLocaleString('en-US')}{d.coverage.bigSuffix} {d.coverage.bigUnit}</span>
           </div>
           <div class="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-16">
@@ -377,14 +463,14 @@ const crossBorder = ['Singapore', 'Thailand'];
         </div>
 
         <div class="mt-20 lg:mt-28">
-          <span class="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50"><span class="h-px w-8 bg-white/40"></span>{d.coverage.regionsLabel}</span>
+          <span class="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fa8ff]"><span class="h-px w-8 bg-[#7fa8ff]"></span>{d.coverage.regionsLabel}</span>
           <p class="mt-7 max-w-[72rem] font-display text-[clamp(1.6rem,3.2vw,2.9rem)] font-medium leading-[1.3] tracking-tight">
-            {allRegions.map((r, i) => (<><span class="cov-r whitespace-nowrap text-white/90 transition-colors duration-300 hover:text-white">{r}</span>{i < allRegions.length - 1 && <><span class="ml-[0.3em] text-white/25">/</span>{' '}</>}</>))}
+            {allRegions.map((r, i) => (<><span class="cov-r whitespace-nowrap transition-colors duration-300 hover:text-white">{r}</span>{i < allRegions.length - 1 && <><span class="ml-[0.3em] text-[#7fa8ff]">/</span>{' '}</>}</>))}
           </p>
           <div class="mt-9 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/15 pt-6">
-            <span class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-white/45">{d.coverage.crossTag}</span>
+            <span class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fa8ff]">{d.coverage.crossTag}</span>
             <p class="font-display text-[clamp(1.2rem,2vw,1.6rem)] font-medium tracking-tight text-white/70">
-              {crossBorder.map((r, i) => (<><span>{r}</span>{i < crossBorder.length - 1 && <><span class="ml-[0.3em] text-white/25">/</span>{' '}</>}</>))}
+              {crossBorder.map((r, i) => (<><span>{r}</span>{i < crossBorder.length - 1 && <><span class="ml-[0.3em] text-[#7fa8ff]">/</span>{' '}</>}</>))}
             </p>
           </div>
         </div>
@@ -396,64 +482,47 @@ const crossBorder = ['Singapore', 'Thailand'];
       </div>
     </section>
 
-    <!-- TRACK RECORD -->
-    <section id="record" data-reveal class="overflow-hidden py-24 lg:py-36">
+    <!-- TRACK RECORD: a tilted wall of posters, columns drifting in opposite directions -->
+    <section id="record" data-reveal class="overflow-hidden bg-white py-24 text-neutral-950 lg:py-36">
       <div class="container-x">
-        <div class="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-          <div>
-            <span class="tag"><Icon name="flow" size={18} />{d.record.tag}</span>
-            <h2 class="h2 mt-5 lg:text-[clamp(2.2rem,4vw,3.4rem)]">{d.record.title}</h2>
-            <p class="mt-4 max-w-xl text-neutral-600">{d.record.text}</p>
-          </div>
+        <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-neutral-700"><span class="h-2 w-2 bg-brand"></span>{d.record.tag}</span>
+        <div class="mt-6 grid items-end gap-6 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+          <h2 class="max-w-[11ch] font-display text-[clamp(3rem,8vw,7.5rem)] font-medium leading-[0.98] tracking-tighter">{d.record.title}</h2>
+          <p class="max-w-md text-[15px] leading-relaxed text-neutral-600 lg:pb-3">{d.record.text}</p>
+        </div>
+        <div class="mt-14 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500 lg:mt-20">
+          <span class="sm:shrink-0">{d.record.listTitle}</span>
+          <span class="h-px flex-1 bg-neutral-200"></span>
+          <span class="hidden shrink-0 sm:block">{d.record.moreText}</span>
         </div>
       </div>
 
-      <div class="container-x mt-16 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500 lg:mt-20">
-        <span class="shrink-0">{d.record.listTitle}</span>
-        <span class="h-px flex-1 bg-neutral-200"></span>
-        <span class="hidden shrink-0 sm:block">{d.record.moreText}</span>
-      </div>
-      <div class="poster-wall client-fade mt-6 overflow-x-auto overflow-y-hidden" aria-label={d.record.listTitle} tabindex="0" role="region">
-        <div class="flex w-max items-center">
-          {[0, 1].map((c) => posters.map((e) => (
-            <figure class="group relative mx-2 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-soft" aria-hidden={c > 0 ? 'true' : undefined}>
-              <img src={e.image} width={e.w} height={e.h} alt={c === 0 ? `${e.name}${e.year ? ' ' + e.year : ''}` : ''} loading="eager" decoding="async" fetchpriority="low" class="block h-64 w-auto max-w-none transition-transform duration-700 group-hover:scale-[1.03] lg:h-72" />
-              {e.year && <span class="absolute left-2.5 top-2.5 rounded-sm bg-black/60 px-2.5 py-1 font-display text-[10px] font-semibold tracking-wider text-white">{e.year}</span>}
-            </figure>
-          )))}
+      <ul class="sr-only">{posters.map((e) => <li>{e.name} {e.year}</li>)}</ul>
+      <div id="wall" class="wall mt-6" aria-hidden="true">
+        <div class="wall-grid">
+          {wallCols.map((col, c) => (
+            <div class="wall-col">
+              <div class="wall-track" style={`--dur:${[58, 72, 64, 78, 60, 70][c]}s;--dir:${c % 2 ? 'reverse' : 'normal'}`}>
+                {[0, 1].map(() => col.map((e) => (
+                  <figure class="wall-tile">
+                    <img src={e.image} width={e.w} height={e.h} alt="" loading="eager" decoding="async" fetchpriority="low" />
+                    <figcaption>{e.year && <b>{e.year}</b>}{e.name}</figcaption>
+                  </figure>
+                )))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <script is:inline>
         (function () {
-          // Posters drift on their own; touch swipe or mouse drag takes over, then the drift resumes
-          var w = document.querySelector('.poster-wall'); if (!w) return;
-          var tr = w.firstElementChild, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var pos = 0, last = performance.now(), hold = 0, visible = false, hover = false, drag = null;
-          var half = function () { return tr.scrollWidth / 2; };
-          var touch = function () { hold = performance.now() + 2600; pos = w.scrollLeft; };
-          w.addEventListener('touchstart', touch, { passive: true });
-          w.addEventListener('touchmove', touch, { passive: true });
-          w.addEventListener('wheel', touch, { passive: true });
-          w.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, l: w.scrollLeft }; w.classList.add('is-drag'); w.setPointerCapture(e.pointerId); });
-          w.addEventListener('pointermove', function (e) { if (!drag) return; w.scrollLeft = drag.l - (e.clientX - drag.x); pos = w.scrollLeft; hold = performance.now() + 2600; });
-          var end = function () { if (!drag) return; drag = null; w.classList.remove('is-drag'); };
-          w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
-          w.addEventListener('mouseenter', function () { hover = true; }); w.addEventListener('mouseleave', function () { hover = false; });
-          w.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { w.scrollLeft += 260; touch(); } else if (e.key === 'ArrowLeft') { w.scrollLeft -= 260; touch(); } });
-          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(w);
-          function loop(t) {
-            var dt = Math.min((t - last) / 1000, 0.05); last = t;
-            var h = half();
-            if (h > 0) {
-              if (!reduce && visible && !hover && !drag && t > hold) { pos += 42 * dt; w.scrollLeft = pos; } else if (t <= hold || drag || hover) { pos = w.scrollLeft; }
-              if (w.scrollLeft >= h) { w.scrollLeft -= h; pos = w.scrollLeft; } else if (w.scrollLeft <= 0 && (drag || t <= hold)) { w.scrollLeft = h - 1; pos = w.scrollLeft; }
-            }
-            requestAnimationFrame(loop);
-          }
-          requestAnimationFrame(loop);
+          // Only animate while on screen; a tap pauses or resumes on touch devices
+          var w = document.getElementById('wall'); if (!w) return;
+          new IntersectionObserver(function (es) { w.classList.toggle('is-live', es[0].isIntersecting); }).observe(w);
+          w.addEventListener('click', function () { w.classList.toggle('is-paused'); });
         })();
       </script>
-      <div class="container-x mt-16 flex flex-col items-start justify-between gap-4 border-t border-neutral-300 pt-8 sm:flex-row sm:items-center lg:mt-20">
+      <div class="container-x mt-10 flex flex-col items-start justify-between gap-4 border-t border-neutral-300 pt-8 sm:flex-row sm:items-center lg:mt-14">
         <p class="font-display text-lg font-medium tracking-tight text-neutral-950">Looking to drive with us?</p>
         <a href="/join-our-network#drivers" class="btn btn-brand group/btn w-fit">Apply as a driver <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
       </div>

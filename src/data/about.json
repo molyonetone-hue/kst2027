@@ -7,7 +7,7 @@
     "tag": "Who we are",
     "title": "Transport roots since 1996.",
     "text": "Kasi Transport was established in 2005 and runs from Petaling Jaya, moving cargo and equipment for businesses and live productions across Peninsular Malaysia.",
-    "image": "/images/about-banner-v2.webp"
+    "image": "/images/about-banner-v6.webp"
   },
   "manifesto": {
     "tag": "What we believe",
@@ -28,7 +28,7 @@
         "year": "2005",
         "title": "Kasi Transport is established",
         "text": "Kasirajan officially establishes Kasi Transport in Petaling Jaya, turning years of road experience into a registered transport business. From the start, the focus is on precision, competence and reliability.",
-        "image": "/images/timeline-2005-v4.webp"
+        "image": "/images/timeline-2005-v5.webp"
       },
       {
         "year": "2022",
@@ -51,22 +51,22 @@
       {
         "title": "Precision",
         "text": "Routes, schedules and documents are planned and checked, so nothing is left to chance.",
-        "icon": "target"
+        "icon": "bullseye"
       },
       {
         "title": "Competence",
         "text": "Experienced drivers and a team that knows the road, the load and the paperwork.",
-        "icon": "wrench"
+        "icon": "diamond"
       },
       {
         "title": "Reliability",
         "text": "When we say we will be there, we are. Customers can plan their business around us.",
-        "icon": "shield"
+        "icon": "verified"
       },
       {
         "title": "Professionalism",
         "text": "Clear communication, tidy paperwork and respectful dealings with customers, drivers and suppliers.",
-        "icon": "award"
+        "icon": "handshake"
       }
     ]
   },

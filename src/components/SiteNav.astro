@@ -48,7 +48,7 @@ const to = (h: string) => (h.startsWith('#') && h !== '#contact' && !home ? '/' 
   (function () {
     var btn = document.getElementById('menu-btn'), nav = document.getElementById('mobile-nav'), hd = document.getElementById('site-nav');
     if (!btn || !nav) return;
-    var ico = btn.innerHTML, closeIco = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    var ico = btn.innerHTML, closeIco = '<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
     function set(open) {
       hd.classList.toggle('menu-open', open);
       document.documentElement.classList.toggle('menu-locked', open);

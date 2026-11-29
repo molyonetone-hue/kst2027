@@ -14,11 +14,11 @@ const total = s.solutions.items.length;
 
   <!-- INTRO -->
   <section data-reveal data-nav-dark class="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#050b1f] text-white">
-    <img src={s.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(5,11,31,.72) 0%,rgba(5,11,31,.5) 40%,rgba(5,11,31,.9) 100%),radial-gradient(ellipse 70% 60% at 0% 100%,rgba(5,11,31,.8),transparent 70%)"></div>
+    <img src={s.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-[42%] w-full object-cover object-right [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] lg:h-full lg:object-[50%_55%] lg:[mask-image:none]" />
+    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(90deg,rgba(5,11,31,.7) 0%,rgba(5,11,31,.45) 38%,transparent 62%),linear-gradient(180deg,rgba(5,11,31,.3) 0%,transparent 30%,transparent 65%,rgba(5,11,31,.65) 100%)"></div>
     <div class="container-x w-full pb-16 pt-40 lg:pb-24">
       <span class:list={[eyebrow, 'text-white/75']}><span class="h-2 w-2 bg-white"></span>{s.intro.tag}</span>
-      <h1 class="mt-6 max-w-[15ch] font-display text-[clamp(2.8rem,7vw,6.6rem)] font-medium leading-[1] tracking-tight">{s.intro.title}</h1>
+      <h1 class="mt-6 max-w-[15ch] font-display text-[clamp(2.8rem,5vw,5.4rem)] font-medium leading-[1] tracking-tight">{s.intro.title}</h1>
       <p class="mt-7 max-w-xl text-[15px] leading-relaxed text-white/80 lg:text-lg">{s.intro.text}</p>
     </div>
   </section>
