@@ -10,20 +10,21 @@ const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold 
 const infoOf: Record<string, { name: string; what: string; image: string }> = {};
 const groupOf: Record<string, string> = {};
 f.groups.forEach((g) => g.items.forEach((v) => { infoOf[v.id] = { name: v.name, what: v.what, image: v.image }; groupOf[v.id] = g.id; }));
-let n = 0;
 const all = f.groups.flatMap((g) => g.items.map((v) => ({ ...v, group: g.label })));
 const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
+// one heading per row: the four sized trucks sit together
+const rowHeads = [['1, 3, 5 and 10 tonne trucks', 'Choose by how much you need to move.'], ['Truck types', 'Different ways of carrying and loading your goods.'], ['Special-purpose vehicles', 'For lifting, moving vehicles and keeping things cold.']];
 ---
 <Base title={f.seo.title} description={f.seo.description} path="/fleet">
   <SiteNav />
 
-  <!-- INTRO -->
-  <section data-reveal data-nav-dark class="relative isolate flex min-h-[80svh] items-end overflow-hidden bg-[#050b1f] text-white">
-    <img src={f.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(5,11,31,.75) 0%,rgba(5,11,31,.5) 40%,rgba(5,11,31,.92) 100%),radial-gradient(ellipse 70% 60% at 0% 100%,rgba(5,11,31,.8),transparent 70%)"></div>
+  <!-- INTRO: same headline position as the other page banners -->
+  <section data-reveal data-nav-dark class="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#050b1f] text-white">
+    <img src={f.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-[58%] w-full object-cover object-[81%_60%] [mask-image:linear-gradient(to_bottom,#000_78%,transparent)] lg:h-full lg:object-[50%_65%] lg:[mask-image:none]" />
+    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(5,11,31,.35) 0%,transparent 35%,transparent 55%,rgba(5,11,31,.7) 100%),radial-gradient(ellipse 60% 70% at 0% 90%,rgba(5,11,31,.7),transparent 70%)"></div>
     <div class="container-x w-full pb-16 pt-40 lg:pb-24">
       <span class:list={[eyebrow, 'text-white/75']}><span class="h-2 w-2 bg-white"></span>{f.intro.tag}</span>
-      <h1 class="mt-6 max-w-[13ch] font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-medium leading-[1] tracking-tight">{f.intro.title}</h1>
+      <h1 class="mt-6 max-w-[14ch] font-display text-[clamp(2.8rem,5vw,5.4rem)] font-medium leading-[1] tracking-tight">{f.intro.title}</h1>
       <p class="mt-7 max-w-xl text-[15px] leading-relaxed text-white/80 lg:text-lg">{f.intro.text}</p>
     </div>
   </section>
@@ -41,14 +42,17 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
         <div id="vgrid" data-no-reveal class="mt-12 lg:mt-16">
           {rows.map((row, ri) => (
             <div class="lg-row">
+              <div class="lg-head">
+                <h3>{rowHeads[ri][0]}</h3>
+                <p>{rowHeads[ri][1]}</p>
+              </div>
               <div class="grid grid-cols-2 lg:grid-cols-4">
                 {row.map((v) => {
-                  n += 1;
                   return (
                     <button type="button" data-v={v.id} data-row={ri} aria-expanded="false" aria-controls={`lp-${ri}`} class="lg-cell group">
                       <span class="flex items-start justify-between">
-                        <span class="lg-grp">{v.group}</span>
-                        <span class="lg-no" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+                        
+                        
                       </span>
                       <span class="lg-stage"><img src={v.image} alt="" loading="lazy" class="lg-img" /></span>
                       <span>
@@ -61,7 +65,7 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
                 })}
                 {ri === rows.length - 1 && (
                   <a href="#helper" class="lg-cell lg-help group">
-                    <span class="flex items-start justify-between"><span class="lg-grp">{f.glance.help}</span><span class="lg-no" aria-hidden="true">?</span></span>
+                    <span class="flex items-start justify-between"><span class="lg-grp">{f.glance.help}</span></span>
                     <span class="lg-help-t">{f.glance.helpText}</span>
                     <span><span class="lg-name">Find my vehicle</span><span class="lg-cue"><span class="lg-cue-t">Answer a few quick questions</span></span></span>
                   </a>
@@ -189,22 +193,38 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
     (function () {
       var cells = [].slice.call(document.querySelectorAll('#vgrid .lg-cell[data-v]')), panels = [].slice.call(document.querySelectorAll('#vgrid .lg-panel')), details = [].slice.call(document.querySelectorAll('#vgrid .lg-detail'));
       function scrollTo2(el, off) { var y = el.getBoundingClientRect().top + scrollY - off; if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' }); }
+      // scrolling uses the same length and curve as the panel's opening, so they move as one
+      var DUR = 0.65;
+      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function glide(y) { if (window.__lenis) window.__lenis.scrollTo(y, { duration: DUR, easing: ease }); else scrollTo({ top: y, behavior: 'smooth' }); }
       function closeAll(except) {
         panels.forEach(function (p) { if (p !== except) { p.classList.remove('is-open'); p.setAttribute('inert', ''); } });
       }
-      function openVehicle(id, scroll) {
+      function openVehicle(id) {
         var cell = cells.filter(function (c) { return c.getAttribute('data-v') === id; })[0]; if (!cell) return;
         var panel = document.getElementById(cell.getAttribute('aria-controls'));
         var already = panel.classList.contains('is-open') && !panel.querySelector('[data-d="' + id + '"]').hidden;
         if (already) { panel.classList.remove('is-open'); panel.setAttribute('inert', ''); cells.forEach(function (c) { c.setAttribute('aria-expanded', 'false'); c.classList.remove('is-sel'); }); return; }
+        // work out where the details will end up BEFORE anything moves: a panel closing above pulls them upwards
+        var above = panels.filter(function (p) { return p !== panel && p.classList.contains('is-open') && (p.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING); })[0];
+        var shift = above ? above.offsetHeight : 0, top = panel.getBoundingClientRect().top - shift; // the panel sits under the whole row, not just the tapped tile
         closeAll(panel);
         cells.forEach(function (c) { var on = c === cell; c.setAttribute('aria-expanded', on ? 'true' : 'false'); c.classList.toggle('is-sel', on); });
         details.forEach(function (d) { d.hidden = d.getAttribute('data-d') !== id; });
         panel.removeAttribute('inert'); panel.classList.add('is-open');
-        if (scroll !== false) setTimeout(function () { var r = cell.getBoundingClientRect(); if (r.top < 100 || r.top > innerHeight * 0.4) scrollTo2(cell, 130); }, 120);
+        // bring the whole details panel into view: down just far enough to show its bottom, or to its top if it is taller than the screen
+        var h = panel.querySelector('.lg-in').scrollHeight, nav = 90;
+        var want = Math.min(Math.max(top, nav), Math.max(nav, innerHeight - h - 16)), target = scrollY + top - want;
+        if (Math.abs(target - scrollY) > 2) glide(target);
       }
       cells.forEach(function (c, i) { c.style.setProperty('--ci', i % 4); c.addEventListener('click', function () { openVehicle(c.getAttribute('data-v')); }); });
+      // soft light follows the pointer across a vehicle tile
+      [].forEach.call(document.querySelectorAll('#vgrid .lg-cell'), function (c) {
+        c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+      });
       var vg = document.getElementById('vgrid');
+      // fetch the large pictures early so they do not stall the first opening
+      addEventListener('load', function () { details.forEach(function (d) { var i = d.querySelector('img'); if (i) i.loading = 'eager'; }); });
       if (vg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         vg.classList.add('lg-anim');
         [].forEach.call(vg.querySelectorAll('.lg-row'), function (r) {
@@ -214,7 +234,10 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
       function closePanels() { var open = panels.filter(function (p) { return p.classList.contains('is-open'); })[0]; if (!open) return null; open.classList.remove('is-open'); open.setAttribute('inert', ''); var sel = cells.filter(function (c) { return c.classList.contains('is-sel'); })[0]; cells.forEach(function (c) { c.setAttribute('aria-expanded', 'false'); c.classList.remove('is-sel'); }); return sel; }
       [].forEach.call(document.querySelectorAll('#vgrid .lg-close'), function (b) { b.addEventListener('click', function () { var sel = closePanels(); if (sel) { sel.focus({ preventScroll: true }); scrollTo2(sel, 150); } }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var sel = closePanels(); if (sel) sel.focus({ preventScroll: true }); } });
-      function openOnly(id) { openVehicle(id, false); var cell = cells.filter(function (c) { return c.getAttribute('data-v') === id; })[0]; if (cell) setTimeout(function () { scrollTo2(cell, 130); }, 100); }
+      function openOnly(id) {
+        var cell = cells.filter(function (c) { return c.getAttribute('data-v') === id; })[0]; if (!cell) return;
+        if (!cell.classList.contains('is-sel')) openVehicle(id); else scrollTo2(cell, 130);
+      }
 
       // "What are you moving?" helper
       var chips = [].slice.call(document.querySelectorAll('#helper .hq-opt')), empty = document.getElementById('helper-empty'), res = document.getElementById('helper-res'), pills = document.getElementById('helper-pills'), out = document.getElementById('helper-out');
@@ -228,7 +251,7 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
           c.getAttribute('data-ids').split(',').forEach(function (id) {
             var d = info[id]; if (!d) return;
             var a = document.createElement('a'); a.href = '#' + id; a.className = 'sg-card';
-            a.innerHTML = '<img src="' + d.image + '" alt="" loading="lazy"><span class="sg-t"><span class="sg-n">' + d.name + '</span><span class="sg-d">' + d.what + '</span><span class="sg-go">See details \u2192</span></span>';
+            a.innerHTML = '<span class="sg-t"><span class="sg-n">' + d.name + '</span><span class="sg-d">' + d.what + '</span><span class="sg-go">See details \u2192</span></span>';
             a.addEventListener('click', function (e) { e.preventDefault(); openOnly(id); });
             pills.appendChild(a);
           });

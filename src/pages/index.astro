@@ -43,9 +43,14 @@ const lab = { hq: [14, 5, 'start'], penang: [-11, 4, 'end'], alor: [-11, 4, 'end
 const marquee = [...d.marquee, ...d.marquee, ...d.marquee];
 const allRegions = d.coverage.regionGroups.flatMap((g) => g.items);
 const crossBorder = ['Singapore', 'Thailand'];
+// Running distance: the starting total plus a daily average, counted in Malaysia-time calendar days.
+// Worked out here for the first paint and again in the browser, so it moves on every day without a rebuild.
+const kmBase = Number(d.coverage.bigNumber), kmRate = Number(d.coverage.bigPerDay) || 0;
+const kmDays = Math.max(0, Math.floor((Date.now() + 8 * 36e5) / 864e5) - Date.parse(d.coverage.bigStartDate) / 864e5) || 0;
+const kmNow = kmBase + kmDays * kmRate;
 ---
 
-<Base title={`${d.site.name} | Lorry & Logistics Company, Petaling Jaya`} description="Kasi Transport is a Petaling Jaya logistics company for linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp.">
+<Base title={`${d.site.name} | Lorry & Logistics Company, Puchong`} description="Kasi Transport is a Puchong logistics company for linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp.">
   <!-- HERO -->
   <SiteNav home />
   <div id="hero-wrap" class="relative">
@@ -452,9 +457,17 @@ const crossBorder = ['Singapore', 'Thailand'];
         <div class="mt-20 border-t border-white/15 pt-10 lg:mt-28 lg:pt-14">
           <p class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">{d.coverage.bigIntro}</p>
           <div class="mt-5 flex flex-wrap items-baseline gap-x-4 font-display font-medium leading-none tracking-tight">
-            <span aria-hidden="true" class="cov-km text-[clamp(3rem,10.5vw,9.6rem)]"><span data-count={d.coverage.bigNumber}>{Number(d.coverage.bigNumber).toLocaleString('en-US')}</span>{d.coverage.bigSuffix}</span>
+            <span aria-hidden="true" class="cov-km text-[clamp(3rem,10.5vw,9.6rem)]"><span id="km-total" data-count={kmNow} data-base={kmBase} data-rate={kmRate} data-from={d.coverage.bigStartDate}>{kmNow.toLocaleString('en-US')}</span>{d.coverage.bigSuffix}</span>
             <span aria-hidden="true" class="text-[clamp(1.4rem,3vw,2.6rem)] text-[#7fa8ff]">{d.coverage.bigUnit}</span>
-            <span class="sr-only">{Number(d.coverage.bigNumber).toLocaleString('en-US')}{d.coverage.bigSuffix} {d.coverage.bigUnit}</span>
+            <span class="sr-only"><span id="km-sr">{kmNow.toLocaleString('en-US')}</span>{d.coverage.bigSuffix} {d.coverage.bigUnit}</span>
+            <script is:inline>
+              (function () {
+                var el = document.getElementById('km-total'); if (!el) return;
+                var days = Math.max(0, Math.floor((Date.now() + 8 * 36e5) / 864e5) - Date.parse(el.dataset.from) / 864e5) || 0;
+                var total = Number(el.dataset.base) + days * Number(el.dataset.rate), text = total.toLocaleString('en-US');
+                el.dataset.count = total; el.textContent = text; document.getElementById('km-sr').textContent = text;
+              })();
+            </script>
           </div>
           <div class="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-16">
             <p class="font-display text-xl font-medium lg:text-2xl">{d.coverage.bigLabel}</p>
@@ -516,10 +529,9 @@ const crossBorder = ['Singapore', 'Thailand'];
       </div>
       <script is:inline>
         (function () {
-          // Only animate while on screen; a tap pauses or resumes on touch devices
+          // Only animate while on screen. It never stops for the mouse or a tap, so scrolling past stays fluid.
           var w = document.getElementById('wall'); if (!w) return;
           new IntersectionObserver(function (es) { w.classList.toggle('is-live', es[0].isIntersecting); }).observe(w);
-          w.addEventListener('click', function () { w.classList.toggle('is-paused'); });
         })();
       </script>
       <div class="container-x mt-10 flex flex-col items-start justify-between gap-4 border-t border-neutral-300 pt-8 sm:flex-row sm:items-center lg:mt-14">
