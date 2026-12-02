@@ -75,28 +75,48 @@
     "title": "The work, up close.",
     "images": [
       {
-        "src": "/images/cta-fleet.webp",
-        "alt": "KST trucks lined up at dusk",
+        "src": "/images/gallery-stage-night.webp",
+        "alt": "KST trucks parked at a night-time stage build",
         "span": "lg:col-span-2 lg:row-span-2"
       },
       {
-        "src": "/images/svc-linehaul.jpg",
-        "alt": "Linehaul truck at a loading bay",
+        "src": "/images/gallery-event-load.webp",
+        "alt": "Loading event equipment into a KST truck",
         "span": ""
       },
       {
-        "src": "/images/svc-events.jpg",
-        "alt": "Loading production equipment",
+        "src": "/images/gallery-forklift.webp",
+        "alt": "Forklift loading a KST truck at a stage build",
         "span": ""
       },
       {
-        "src": "/images/svc-commercial.jpg",
-        "alt": "Unloading at a warehouse",
+        "src": "/images/gallery-unload.webp",
+        "alt": "Unloading cartons from a KST truck",
         "span": ""
       },
       {
-        "src": "/images/svc-specialised.jpg",
-        "alt": "Specialised transport",
+        "src": "/images/gallery-truss.webp",
+        "alt": "Lighting truss loaded on a KST truck",
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-night-crew.webp",
+        "alt": "KST crew at a loading bay at night",
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-crew-unload.webp",
+        "alt": "KST crew unloading panels from a truck",
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-dome.webp",
+        "alt": "KST Hino truck beside event domes",
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-flatbed.webp",
+        "alt": "Forklift loading a KST flatbed truck",
         "span": ""
       }
     ]
@@ -119,7 +139,7 @@
         "bio": "Works with Kasi Transport as a strategic business partner, bringing parcel forwarding and distribution experience from his own business, Birdzo Parcel.",
         "link": "https://birdzoparcel.com/",
         "linkLabel": "Visit Birdzo Parcel",
-        "photo": "/images/team-saravin-v2.webp"
+        "photo": "/images/team-saravin-v3.webp"
       },
       {
         "name": "Sathiakumar",
@@ -138,7 +158,7 @@
       },
       {
         "name": "Kovindran",
-        "photo": "/images/team-kovindran.webp",
+        "photo": "/images/team-kovindran-v2.webp",
         "role": "Logistics Coordinator",
         "bio": "Coordinates transport schedules, driver assignments and daily job movements while keeping customers, drivers and operations aligned."
       },
