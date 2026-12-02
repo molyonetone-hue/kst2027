@@ -1,0 +1,39 @@
+{
+  "home": {
+    "title": "Questions we get asked.",
+    "items": [
+      { "q": "What does Kasi Transport do?", "a": "Kasi Transport is a lorry and logistics company based in Puchong, Selangor. We provide scheduled linehaul and contract logistics, commercial cargo transport, event and production logistics, and specialised transport across Peninsular Malaysia." },
+      { "q": "Where is Kasi Transport located?", "a": "Our head office is at No. 56G, Jalan SP 3/5, Taman Saujana Puchong, 47100 Puchong, Selangor, Malaysia. You can reach us on +60 14-233 7977 (phone and WhatsApp) or info@kasitransport.com.my." },
+      { "q": "Which areas do you cover?", "a": "We transport to any address across Peninsular Malaysia, covering 13 regions from Perlis to Johor. That includes Selangor, Kuala Lumpur, Penang, Johor and the East Coast. Cross-border enquiries for Singapore and Thailand are welcome." },
+      { "q": "How long has Kasi Transport been operating?", "a": "Our transport roots go back to 1996, and Kasi Transport was established in 2005. We run a company-operated fleet alongside a network of transport partners." },
+      { "q": "How do I get a transport quote?", "a": "Message us on WhatsApp at +60 14-233 7977, call us, or use the Request a quote button on this site. Tell us what you are moving, where it needs to go and when, and our team will reply with a quote." },
+      { "q": "Do you move event and concert equipment?", "a": "Yes. We have years of experience moving staging, sound, lighting and production equipment for concerts, festivals, exhibitions and roadshows, planned around venue access and load-in times." }
+    ]
+  },
+  "services": {
+    "title": "Common questions about our services.",
+    "items": [
+      { "q": "What is linehaul and contract logistics?", "a": "Linehaul is scheduled hub-to-hub freight transport. Our linehaul and contract logistics service moves cargo between hubs on fixed routes, week after week, with recurring runs, dedicated transportation and long-term arrangements." },
+      { "q": "Can I book a dedicated vehicle and driver?", "a": "Yes. We can assign vehicles and drivers to your operation so the same people get to know your sites and schedule. We also take one-off moves such as a single delivery, relocation or production." },
+      { "q": "What kinds of businesses do you work with?", "a": "We support e-commerce and parcel networks, retail and distribution, manufacturing and industrial sites, and events and entertainment companies that need road transport." },
+      { "q": "Do you handle refrigerated, crane or towing jobs?", "a": "Yes. Our specialised transportation covers refrigerated trucks, crane trucks, towing and vehicle carriers, moving and relocation, and other configurations. Tell us what you are moving and we will suggest the right vehicle." }
+    ]
+  },
+  "fleet": {
+    "title": "Choosing the right truck.",
+    "items": [
+      { "q": "What size trucks do you have?", "a": "We can supply 1-tonne, 3-tonne, 5-tonne and 10-tonne trucks, plus 40-foot prime movers for shipping containers and very large loads. Body types include box trucks, curtain-sided trucks, tail-lift trucks, crane trucks, refrigerated trucks and towing vehicles." },
+      { "q": "How much can a 5-tonne truck carry?", "a": "A 5-tonne truck carries up to about 5 tonnes (5,000 kg). It is our everyday delivery truck for regular pallet deliveries, supplying shops and warehouses, and planned distribution runs." },
+      { "q": "Which truck is best for moving pallets?", "a": "For a few pallets a 3-tonne or 5-tonne truck usually suits. For many pallets, or regular runs between cities, a 10-tonne or curtain-sided truck is the better choice." },
+      { "q": "I am not sure which truck I need. What should I do?", "a": "Use the What are you moving? helper on this page, or message us on WhatsApp with what you are moving. We will recommend the vehicle that usually suits." }
+    ]
+  },
+  "network": {
+    "title": "Questions from drivers and partners.",
+    "items": [
+      { "q": "How do I apply to drive for Kasi Transport?", "a": "Fill in the driver application on this page. It opens in WhatsApp or your email app, ready to send. Our team will call you to talk through your experience, discuss the roles available and, if it is a fit, schedule your first runs." },
+      { "q": "What do you look for in a lorry driver?", "a": "A valid driving licence for the vehicle you drive, punctuality and reliability, a safety-first approach, honesty and respect with customers and colleagues, and willingness to work to schedules including overnight runs." },
+      { "q": "Can I register my own lorry as a transport partner?", "a": "Yes. Owner-drivers, lorry owners, small transport businesses and fleet operators can register to join our network and work alongside our company-operated fleet on linehaul, commercial and event transport." }
+    ]
+  }
+}

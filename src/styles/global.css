@@ -923,3 +923,16 @@ a[data-cta$="whatsapp"] svg { flex:none; }
 .gm-it .gal-btn { width:auto; }
 .gm-it img { width:auto; height:100%; max-width:none; object-fit:cover; display:block; }
 @media (prefers-reduced-motion:reduce){ .gm-track { animation:none; } .gm { overflow-x:auto; } }
+
+/* FAQ accordion (native details, so answers stay in the page for search and AI engines) */
+.faq-it { border-top:1px solid #d7dce5; }
+.faq-it:last-child { border-bottom:1px solid #d7dce5; }
+.faq-it summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.35rem 0; cursor:pointer; }
+.faq-it summary::-webkit-details-marker { display:none; }
+.faq-it h3 { margin:0; font-family:var(--font-display); font-weight:500; font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.3; letter-spacing:-.01em; color:#0a0f24; }
+.faq-pm { position:relative; flex:none; width:1.1rem; height:1.1rem; }
+.faq-pm::before, .faq-pm::after { content:""; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:var(--color-brand); transition:transform .35s cubic-bezier(.7,0,.2,1); }
+.faq-pm::after { transform:rotate(90deg); }
+.faq-it[open] .faq-pm::after { transform:rotate(0); }
+.faq-it p { margin:0; padding:0 3rem 1.5rem 0; font-size:15px; line-height:1.7; color:#4b5266; max-width:60ch; }
+.faq-it summary:hover h3 { color:var(--color-brand); }

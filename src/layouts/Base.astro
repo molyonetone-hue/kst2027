@@ -2,14 +2,16 @@
 import '../styles/global.css';
 import d from '../data/home.json';
 import Icon from '../components/Icon.astro';
-const { title, description, path = '/' } = Astro.props;
+const { title, description, path = '/', image = '/images/hero-bg-prev.jpg', imageAlt = 'Kasi Transport lorries at night', pageType = 'WebPage' } = Astro.props;
 const site = 'https://kasitransport.com.my';
 const crumbNames = { '/about': 'About Us', '/what-we-do': 'Services', '/fleet': 'Our Trucks', '/join-our-network': 'Drivers & Partners', '/contact': 'Contact', '/privacy': 'Privacy' };
 const crumbs = path !== '/' && crumbNames[path] ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' }, { '@type': 'ListItem', position: 2, name: crumbNames[path], item: site + path }] } : null;
+const pageLd = path === '/404' ? null : { '@context': 'https://schema.org', '@type': pageType, '@id': site + path + '#webpage', url: site + path, name: title, description, inLanguage: 'en-MY', dateModified: '2026-12-02', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' }, primaryImageOfPage: { '@type': 'ImageObject', url: site + image } };
 const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: d.site.name, inLanguage: 'en-MY', publisher: { '@id': site + '/#business' } };
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  slogan: 'Keeping businesses moving',
   '@id': site + '/#business',
   name: d.site.name,
   legalName: d.site.legalName,
@@ -17,6 +19,7 @@ const ld = {
   logo: site + d.site.logo,
   image: site + '/images/hero-bg-prev.jpg',
   telephone: d.site.phone,
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: d.site.phone, email: d.site.email, areaServed: 'MY', availableLanguage: ['English', 'Malay'] }],
   email: d.site.email,
   identifier: d.site.registration,
   foundingDate: '2005',
@@ -31,31 +34,37 @@ const ld = {
 
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-MY">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a1748" />
-    {path === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={site + path} />}
+    <meta name="geo.region" content="MY-10" />
+    <meta name="geo.placename" content="Puchong, Selangor" />
+    {path === '/404' ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={site + path} /><link rel="alternate" hreflang="en-MY" href={site + path} /><link rel="alternate" hreflang="x-default" href={site + path} /></>}
     {path !== '/404' && <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_MY" />
     <meta property="og:site_name" content={d.site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={site + '/images/hero-bg-prev.jpg'} />
+    <meta property="og:image" content={site + image} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:url" content={site + path} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={site + '/images/hero-bg-prev.jpg'} />
+    <meta name="twitter:image" content={site + image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
     <link rel="preload" as="image" href="/images/preloader-desktop.webp" media="(min-width: 768px)" />
     <link rel="preload" as="image" href="/images/preloader-mobile.webp" media="(max-width: 767px)" />
     <link rel="preload" as="image" href={d.hero.image} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script type="application/ld+json" set:html={JSON.stringify(web)} />
+    {pageLd && <script type="application/ld+json" set:html={JSON.stringify(pageLd)} />}
     {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />}
     <script is:inline>
       // Images and video only: block the right-click menu and dragging them out. Text is unaffected.

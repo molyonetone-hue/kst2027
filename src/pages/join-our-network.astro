@@ -4,6 +4,8 @@ import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
 import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
+import Faq from '../components/Faq.astro';
+import faq from '../data/faq.json';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import d from '../data/home.json';
 import n from '../data/network.json';
@@ -13,7 +15,7 @@ const vehicles = d.fleet.vehicles.map((v) => v.name);
 const wa = d.site.phoneHref.replace('+', '');
 const labelCls = 'grid gap-1.5 text-sm font-medium';
 ---
-<Base title={n.seo.title} description={n.seo.description} path="/join-our-network">
+<Base title={n.seo.title} description={n.seo.description} path="/join-our-network" image="/images/drive-cab-2.webp" imageAlt="View from a Kasi Transport truck cab at a toll plaza">
   <SiteNav />
 
   <PageBanner image={n.intro.image} tag={n.intro.tag} title={n.intro.title} text={n.intro.text} imgPhone="50%_60%" imgDesk="50%_60%">
@@ -145,6 +147,7 @@ const labelCls = 'grid gap-1.5 text-sm font-medium';
         </div>
       </div>
     </section>
+  <Faq title={faq.network.title} items={faq.network.items} />
   </main>
 
   <SiteClosing />

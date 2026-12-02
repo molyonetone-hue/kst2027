@@ -11,7 +11,7 @@ import a from '../data/about.json';
 const wa = (text: string) => `https://wa.me/${d.site.phoneHref.replace('+', '')}?text=${encodeURIComponent(text)}`;
 const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em]';
 ---
-<Base title={a.seo.title} description={a.seo.description} path="/about">
+<Base title={a.seo.title} description={a.seo.description} path="/about" pageType="AboutPage" image="/images/about-banner-v6.webp" imageAlt="Kasi Transport truck beside event domes at sunset">
   <SiteNav />
 
   <PageBanner image={a.intro.image} tag={a.intro.tag} title={a.intro.title} text={a.intro.text} imgPhone="76%_60%" imgDesk="50%_60%" />

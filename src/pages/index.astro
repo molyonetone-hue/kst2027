@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteClosing from '../components/SiteClosing.astro';
+import Faq from '../components/Faq.astro';
+import faq from '../data/faq.json';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import d from '../data/home.json';
 import map from '../data/map-peninsular.json';
@@ -50,7 +52,7 @@ const kmDays = Math.max(0, Math.floor((Date.now() + 8 * 36e5) / 864e5) - Date.pa
 const kmNow = kmBase + kmDays * kmRate;
 ---
 
-<Base title={`${d.site.name} | Lorry & Logistics Company, Puchong`} description="Kasi Transport is a Puchong logistics company for linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp.">
+<Base title="Puchong Lorry & Logistics Company | Kasi Transport Malaysia" description="Puchong lorry and logistics company with transport roots since 1996. Linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp." pageType="WebPage" imageAlt="Kasi Transport lorries on the road at night">
   <!-- HERO -->
   <SiteNav home />
   <div id="hero-wrap" class="relative">
@@ -523,6 +525,7 @@ const kmNow = kmBase + kmDays * kmRate;
         <a href="/join-our-network#drivers" class="btn btn-brand group/btn w-fit">Apply as a driver <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
       </div>
     </section>
+  <Faq title={faq.home.title} items={faq.home.items} />
   </main>
 
   <SiteClosing home />

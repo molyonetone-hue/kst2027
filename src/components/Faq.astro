@@ -1,0 +1,21 @@
+---
+const { title = 'Questions we get asked.', items = [], tag = 'FAQ', path = '/' } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+---
+<section class="faq bg-white py-24 lg:py-32" aria-labelledby="faq-h">
+  <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+    <div>
+      <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-neutral-700"><span class="h-2 w-2 bg-brand"></span>{tag}</span>
+      <h2 id="faq-h" class="mt-6 max-w-[12ch] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-tight text-neutral-950">{title}</h2>
+    </div>
+    <div class="faq-list">
+      {items.map((i) => (
+        <details class="faq-it">
+          <summary><h3>{i.q}</h3><span class="faq-pm" aria-hidden="true"></span></summary>
+          <p>{i.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

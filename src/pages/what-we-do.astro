@@ -4,13 +4,15 @@ import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
 import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
+import Faq from '../components/Faq.astro';
+import faq from '../data/faq.json';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import s from '../data/services.json';
 
 const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em]';
 const total = s.solutions.items.length;
 ---
-<Base title={s.seo.title} description={s.seo.description} path="/what-we-do">
+<Base title={s.seo.title} description={s.seo.description} path="/what-we-do" pageType="CollectionPage" image="/images/services-banner-v4.webp" imageAlt="Kasi Transport container truck at dusk">
   <SiteNav />
 
   <PageBanner image={s.intro.image} tag={s.intro.tag} title={s.intro.title} text={s.intro.text} imgPhone="90%_50%" imgDesk="50%_55%" />
@@ -97,6 +99,7 @@ const total = s.solutions.items.length;
         </div>
       </div>
     </section>
+  <Faq title={faq.services.title} items={faq.services.items} />
   </main>
 
   <SiteClosing />

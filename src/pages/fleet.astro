@@ -4,6 +4,8 @@ import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
 import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
+import Faq from '../components/Faq.astro';
+import faq from '../data/faq.json';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import f from '../data/fleet.json';
 
@@ -16,7 +18,7 @@ const rows = [all.slice(0, 4), all.slice(4, 8), all.slice(8)];
 // one heading per row: the four sized trucks sit together
 const rowHeads = [['1, 3, 5 and 10 tonne trucks', 'Choose by how much you need to move.'], ['Truck types', 'Different ways of carrying and loading your goods.'], ['Special-purpose vehicles', 'For lifting, moving vehicles and keeping things cold.']];
 ---
-<Base title={f.seo.title} description={f.seo.description} path="/fleet">
+<Base title={f.seo.title} description={f.seo.description} path="/fleet" pageType="CollectionPage" image="/images/about-banner-v5.webp" imageAlt="Kasi Transport lorries on the road at dusk">
   <SiteNav />
 
   <PageBanner image={f.intro.image} tag={f.intro.tag} title={f.intro.title} text={f.intro.text} imgPhone="81%_60%" imgDesk="50%_65%" />
@@ -176,6 +178,7 @@ const rowHeads = [['1, 3, 5 and 10 tonne trucks', 'Choose by how much you need t
         </div>
       </div>
     </section>
+  <Faq title={faq.fleet.title} items={faq.fleet.items} />
   </main>
 
   <SiteClosing />
