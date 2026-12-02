@@ -77,46 +77,176 @@
       {
         "src": "/images/gallery-stage-night.webp",
         "alt": "KST trucks parked at a night-time stage build",
-        "span": "lg:col-span-2 lg:row-span-2"
+        "w": 1400,
+        "h": 1050,
+        "span": "g2x2"
+      },
+      {
+        "src": "/images/gallery-night-mall.webp",
+        "alt": "KST truck outside a lit venue at night",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
       },
       {
         "src": "/images/gallery-event-load.webp",
         "alt": "Loading event equipment into a KST truck",
+        "w": 1400,
+        "h": 1050,
         "span": ""
+      },
+      {
+        "src": "/images/gallery-ferry.webp",
+        "alt": "KST trucks and cars on a ferry crossing",
+        "w": 1050,
+        "h": 1400,
+        "span": "g1x2"
       },
       {
         "src": "/images/gallery-forklift.webp",
         "alt": "Forklift loading a KST truck at a stage build",
+        "w": 1400,
+        "h": 1050,
         "span": ""
+      },
+      {
+        "src": "/images/gallery-red-road.webp",
+        "alt": "KST red container truck on the road",
+        "w": 1400,
+        "h": 788,
+        "span": "g2x1"
       },
       {
         "src": "/images/gallery-unload.webp",
         "alt": "Unloading cartons from a KST truck",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-box-sunset.webp",
+        "alt": "KST blue box truck at sunset",
+        "w": 1400,
+        "h": 1050,
         "span": ""
       },
       {
         "src": "/images/gallery-truss.webp",
         "alt": "Lighting truss loaded on a KST truck",
+        "w": 1400,
+        "h": 1050,
         "span": ""
+      },
+      {
+        "src": "/images/gallery-driver.webp",
+        "alt": "KST driver in a company shirt beside a truck",
+        "w": 1050,
+        "h": 1400,
+        "span": "g1x2"
+      },
+      {
+        "src": "/images/gallery-crew-dock.webp",
+        "alt": "KST crew at a loading dock",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-night-open.webp",
+        "alt": "KST truck with the side open, loading at night",
+        "w": 1400,
+        "h": 788,
+        "span": "g2x1"
       },
       {
         "src": "/images/gallery-night-crew.webp",
         "alt": "KST crew at a loading bay at night",
+        "w": 1400,
+        "h": 1050,
+        "span": "g2x1"
+      },
+      {
+        "src": "/images/gallery-red-fleet.webp",
+        "alt": "Two red KST trucks at a depot",
+        "w": 1400,
+        "h": 1050,
         "span": ""
       },
       {
         "src": "/images/gallery-crew-unload.webp",
         "alt": "KST crew unloading panels from a truck",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-box-open.webp",
+        "alt": "KST box truck with the side doors open",
+        "w": 1400,
+        "h": 1050,
         "span": ""
       },
       {
         "src": "/images/gallery-dome.webp",
         "alt": "KST Hino truck beside event domes",
+        "w": 1400,
+        "h": 1050,
+        "span": "g2x2"
+      },
+      {
+        "src": "/images/gallery-flight-cases.webp",
+        "alt": "Crew moving flight cases off a KST truck",
+        "w": 1400,
+        "h": 1050,
         "span": ""
       },
       {
         "src": "/images/gallery-flatbed.webp",
         "alt": "Forklift loading a KST flatbed truck",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-warehouse.webp",
+        "alt": "KST Hino truck inside a warehouse hall",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-pallets.webp",
+        "alt": "Palletised goods loaded in a KST truck",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-flatbed-beams.webp",
+        "alt": "KST flatbed truck with steel beams being lifted",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-tail-lift.webp",
+        "alt": "KST box truck with the tail lift lowered",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-stage-truck.webp",
+        "alt": "KST truck unloading at a stage build",
+        "w": 1400,
+        "h": 1050,
+        "span": ""
+      },
+      {
+        "src": "/images/gallery-crew-load.webp",
+        "alt": "KST crew loading equipment cases",
+        "w": 1400,
+        "h": 1050,
         "span": ""
       }
     ]

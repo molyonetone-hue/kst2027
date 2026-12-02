@@ -111,16 +111,62 @@ const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold 
       <div class="container-x">
         <span class:list={[eyebrow, 'text-neutral-700']}><span class="h-2 w-2 bg-brand"></span>{a.gallery.tag}</span>
         <h2 class="mt-6 max-w-[14ch] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-tight text-neutral-950">{a.gallery.title}</h2>
-        <div class="gal mt-14 grid auto-rows-[12rem] grid-cols-2 gap-3 lg:mt-20 lg:auto-rows-[15rem] lg:grid-cols-4 lg:gap-4">
-          {a.gallery.images.map((g) => (
-            <figure class:list={['group relative overflow-hidden rounded-xl bg-neutral-200', g.span]}>
-              <img src={g.src} alt={g.alt} loading="lazy" class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-              <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050b1f]/80 to-transparent px-4 pb-3 pt-10 font-display text-[12px] font-medium text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{g.alt}</figcaption>
-            </figure>
-          ))}
+        </div>
+      <div id="gal" class="gm mt-14 lg:mt-20">
+        {[0, 9, 17].map((off, r) => (
+          <div class="gm-row">
+            <div class="gm-track" style={`--dur:${[95, 120, 105][r]}s;--dir:${r % 2 ? 'reverse' : 'normal'}`}>
+              {[0, 1].map((rep) => a.gallery.images.map((_, k) => {
+                const idx = (k + off) % a.gallery.images.length; const g = a.gallery.images[idx];
+                return (
+                  <figure class="gm-it">
+                    <button type="button" data-i={idx} class="gal-btn" aria-label={`Open photo: ${g.alt}`} tabindex={rep ? -1 : undefined} aria-hidden={rep ? 'true' : undefined}>
+                      <img src={g.src} alt={rep ? '' : g.alt} width={g.w} height={g.h} loading="lazy" decoding="async" draggable="false" />
+                      <span class="gal-cap">{g.alt}</span>
+                    </button>
+                  </figure>
+                );
+              }))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <script type="application/json" id="gal-data" set:html={JSON.stringify(a.gallery.images.map((g) => ({ s: g.src, a: g.alt })))} />
+      <div class="container-x">
+        <div id="gal-lb" class="gal-lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+          <button type="button" class="gal-x" aria-label="Close"><Icon name="x" size={26} /></button>
+          <button type="button" class="gal-nav gal-prev" aria-label="Previous photo"><Icon name="arrow" size={26} /></button>
+          <button type="button" class="gal-nav gal-next" aria-label="Next photo"><Icon name="arrow" size={26} /></button>
+          <img alt="" />
+          <p class="gal-lbcap"></p>
         </div>
       </div>
     </section>
+
+        <script is:inline>
+      (function () {
+        var g = document.getElementById('gal'); if (!g) return;
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { g.classList.toggle('is-live', es[0].isIntersecting); }, { rootMargin: '120px' }).observe(g);
+        else g.classList.add('is-live');
+        var imgs = JSON.parse(document.getElementById('gal-data').textContent);
+        var lb = document.getElementById('gal-lb'), im = lb.querySelector('img'), cap = lb.querySelector('.gal-lbcap'), cur = 0, last = null;
+        function show(i) { cur = (i + imgs.length) % imgs.length; im.src = imgs[cur].s; im.alt = imgs[cur].a; cap.textContent = imgs[cur].a + '  ·  ' + (cur + 1) + ' / ' + imgs.length; }
+        function open(i) { last = document.activeElement; show(i); lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); document.documentElement.style.overflow = 'hidden'; if (window.__lenis) window.__lenis.stop(); lb.querySelector('.gal-x').focus(); }
+        function close() { lb.classList.remove('on'); document.documentElement.style.overflow = ''; if (window.__lenis) window.__lenis.start(); setTimeout(function () { lb.hidden = true; }, 250); if (last) last.focus(); }
+        // a drag must not open a photo
+        var dx0 = 0, moved = false;
+        g.addEventListener('pointerdown', function (e) { dx0 = e.clientX; moved = false; });
+        g.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - dx0) > 6) moved = true; });
+        g.addEventListener('click', function (e) { var b = e.target.closest('.gal-btn'); if (b && !moved) open(+b.dataset.i); });
+        lb.querySelector('.gal-x').addEventListener('click', close);
+        lb.querySelector('.gal-prev').addEventListener('click', function () { show(cur - 1); });
+        lb.querySelector('.gal-next').addEventListener('click', function () { show(cur + 1); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); });
+        var sx = 0; lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+      })();
+    </script>
 
     <!-- OUR VALUES: giant words that fill with colour as you reach them -->
     <section data-reveal class="py-24 lg:py-36">
