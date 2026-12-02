@@ -58,9 +58,8 @@
     "title": "30 Years of Keeping\nBusinesses Moving.",
     "subtitle": "Scheduled linehaul, commercial transport and event logistics across\nPeninsular Malaysia, Singapore and Thailand.",
     "eyebrow": "Transport Roots Since 1996",
-    "ctaPrimary": "WhatsApp us",
-    "ctaSecondary": "Request a quote",
-    "waText": "Hi Kasi Transport, I'd like to enquire about your transport services.",
+    "ctaPrimary": "Request a quote",
+    "ctaSecondary": "See our services",
     "image": "/images/hero-bg-prev.jpg",
     "video": "",
     "videoMobile": ""
@@ -100,7 +99,7 @@
     "Specialised Transport"
   ],
   "services": {
-    "tag": "What We Do",
+    "tag": "Services",
     "title": "Transport Solutions for Your Business",
     "items": [
       {
@@ -137,8 +136,8 @@
     "cta": "See All Services"
   },
   "fleet": {
-    "tag": "Fleet & Network",
-    "title": "Our Fleet",
+    "tag": "Our Trucks",
+    "title": "Every truck you need.",
     "text": "We use our own trucks and work with independent transport partners. Tell us what you need to move, where it is going and when, and we will suggest the right vehicle.",
     "more": {
       "title": "Not sure which fits?",

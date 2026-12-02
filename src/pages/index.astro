@@ -116,8 +116,8 @@ const kmNow = kmBase + kmDays * kmRate;
         </h1>
         <p id="hero-sub" class="hero-in hp-step mt-4 whitespace-pre-line max-w-[78vw] sm:max-w-[28rem] text-[13.5px] leading-relaxed text-white/90 sm:text-base lg:max-w-[48vw] lg:leading-[1.55] lg:[font-size:clamp(15px,1.15vw,19px)]" style="--d:1.6s">{subTokens.map((o) => (o.sp ? o.sp : <span class="hp-w" style={`--i:${o.i}`}>{o.w}</span>))}</p>
         <div id="hero-cta" class="hero-in hp-step mt-6 flex flex-wrap items-center gap-3 min-[1360px]:absolute min-[1360px]:bottom-12 min-[1360px]:right-20 min-[1360px]:mt-0" style="--d:1.9s">
-          <a href={`https://wa.me/${d.site.phoneHref.replace('+', '')}?text=${encodeURIComponent(d.hero.waText)}`} target="_blank" rel="noopener" data-cta="hero-whatsapp" style="--i:0" class="hp-btn btn bg-white text-[#0a1748] hover:bg-white/90"><Icon name="whatsapp" size={18} /> {d.hero.ctaPrimary}</a>
-          <a href="#contact" data-quote data-cta="hero-quote" style="--i:1" class="hp-btn btn hero-wa border border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20">{d.hero.ctaSecondary} <Icon name="arrow" size={18} /></a>
+          <a href="#contact" data-quote data-cta="hero-quote" style="--i:0" class="hp-btn btn group/btn bg-white text-[#0a1748] hover:bg-white/90">{d.hero.ctaPrimary} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
+          <a href="/what-we-do" data-cta="hero-services" style="--i:1" class="hp-btn btn hero-alt border border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20">{d.hero.ctaSecondary} <Icon name="arrow" size={18} /></a>
         </div>
       </div>
     </div>
@@ -160,13 +160,13 @@ const kmNow = kmBase + kmDays * kmRate;
         function play() {
           if (started) return; started = true;
           if (!pin) return;
-          var quick = window.scrollY > 10, ms = quick ? 500 : 1800, ease = ms + 'ms cubic-bezier(.65,0,.2,1)';
+          var quick = window.scrollY > 10, ms = quick ? 500 : 1500, ease = ms + 'ms cubic-bezier(.65,0,.2,1)';
           h1.style.transition = 'transform ' + ease; if (scrim) scrim.style.transition = 'opacity ' + ease;
           h1.style.transform = 'translate3d(0,0,0) scale(1)'; if (scrim) scrim.style.opacity = '0';
           [['hp-s1', 0.55], ['hp-s2', 0.7], ['hp-s3', 0.95]].forEach(function (c) { setTimeout(function () { hero.classList.add(c[0]); }, ms * c[1]); });
         }
         function arm() {
-          var root = document.documentElement, go = function () { setTimeout(play, 1800); };
+          var root = document.documentElement, go = function () { setTimeout(play, 1100); };
           window.addEventListener('scroll', function () { if (window.scrollY > 10) play(); }, { passive: true });
           if (window.scrollY > 10) return play();
           if (!root.classList.contains('is-loading')) return go();
@@ -202,8 +202,8 @@ const kmNow = kmBase + kmDays * kmRate;
     <!-- WHO WE ARE -->
     <section id="about" data-no-reveal class="py-24 lg:py-36" style={`--nt:${titleWords.length};--nw:${wIdx};--nl:${d.about.clients.length}`}>
       <div class="container-x">
-        <span class="ab-tag tag"><Icon name="pin" size={18} />{d.about.tag}</span>
-        <h2 class="mt-6 max-w-[16ch] font-display text-[clamp(2.4rem,5.2vw,4.6rem)] font-bold leading-[1.04] tracking-tight text-black">{titleWords.map((w, i) => <><span class="ab-mask"><span class="ab-word" style={`--i:${i}`}>{w}</span></span>{i < titleWords.length - 1 ? ' ' : ''}</>)}</h2>
+        <span class="ab-tag flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-neutral-700"><span class="h-2 w-2 bg-brand"></span>{d.about.tag}</span>
+        <h2 class="mt-6 max-w-[16ch] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-tight text-neutral-950">{titleWords.map((w, i) => <><span class="ab-mask"><span class="ab-word" style={`--i:${i}`}>{w}</span></span>{i < titleWords.length - 1 ? ' ' : ''}</>)}</h2>
         <div class="ab-line mt-12 lg:mt-14"></div>
         <div class="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
           <figure class="ab-fig group relative w-full max-w-[15rem] self-start overflow-hidden lg:max-w-none lg:self-stretch rounded-xl bg-[#0a1748]">
@@ -243,10 +243,10 @@ const kmNow = kmBase + kmDays * kmRate;
                       <dd class="st-num">
                         <span class="sr-only">{text}{st.suffix}</span>
                         <span class="st-digits" aria-hidden="true">
-                          {st.suffix && <span class="st-sep">{st.suffix}</span>}
                           {text.split('').map((ch) => (/\d/.test(ch)
                             ? <span class="odo"><span class="odo-col" style={`--n:${10 + Number(ch)};--k:${i * 0.6 + k++ * 0.5}`}>{Array.from({ length: 11 + Number(ch) }, (_, v) => <span>{v % 10}</span>)}</span></span>
                             : <span class="st-sep">{ch}</span>))}
+                          {st.suffix && <span class="st-sep">{st.suffix}</span>}
                         </span>
                       </dd>
                     </div>
@@ -324,12 +324,13 @@ const kmNow = kmBase + kmDays * kmRate;
     <section id="services" data-reveal class="bg-[#0d0f14] py-24 text-white lg:py-36">
       <div class="container-x">
         <div class="grid items-end gap-8 lg:grid-cols-2">
-          <div><span class="tag" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.28)"><Icon name="truck" size={18} />{d.services.tag}</span><h2 class="h2 mt-5 max-w-[34rem] !text-white">{d.services.title}</h2></div>
+          <div><span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70"><span class="h-2 w-2 bg-white"></span>{d.services.tag}</span><h2 class="mt-6 max-w-[34rem] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-tight text-white">{d.services.title}</h2></div>
           <div class="lg:text-right"><p class="ml-auto max-w-xl !text-white/75">{d.services.text}</p><a href="/what-we-do" class="btn mt-6 bg-white text-black hover:bg-white/90">{d.services.cta} <Icon name="arrow" size={18} /></a></div>
         </div>
         <div id="svc-row" class="svc-row mt-14 lg:mt-20">
           {d.services.items.map((s, i) => (
-            <article class:list={['svc-card rounded-xl', i === 0 && 'is-active']} tabindex="0">
+            <article class:list={['svc-card rounded-xl', i === 0 && 'is-active']}>
+              <a href="/what-we-do" class="svc-link" aria-label={`${s.title}: see our services`} data-cta="home-service-card"></a>
               <img src={s.image} alt="" loading="lazy" class="svc-img" style={`object-position:${s.pos}`} />
               <div class="svc-glow" aria-hidden="true"></div>
               <div class="absolute inset-x-0 top-0 flex items-start justify-between p-5">
@@ -343,7 +344,7 @@ const kmNow = kmBase + kmDays * kmRate;
                 <h3 class="font-display text-xl font-semibold leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] lg:text-[1.55rem]">{s.title}</h3>
                 <div class="svc-more"><div class="flex items-end justify-between gap-4">
                   <p class="mt-2 max-w-sm text-sm text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">{s.text}</p>
-                  <a href="/what-we-do" aria-label={s.title} class="svc-arrow shrink-0"><Icon name="arrowUpRight" size={20} /></a>
+                  <span aria-hidden="true" class="svc-arrow shrink-0"><Icon name="arrowUpRight" size={20} /></span>
                 </div></div>
               </div>
             </article>
@@ -354,37 +355,17 @@ const kmNow = kmBase + kmDays * kmRate;
         (function () {
           var row = document.getElementById('svc-row'); if (!row) return;
           var cards = [].slice.call(row.querySelectorAll('.svc-card'));
-          // Entrance (bluesqx-style): cards slide in from the right one by one, scrubbed by scroll.
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            var R = [-3, 3, -3, 3], tk = false;
-            row.parentElement.style.overflowX = 'clip';
-            cards.forEach(function (c) { c.style.willChange = 'transform'; });
-            var cur = -1, tgt = 0, run = false;
-            var apply = function (p) {
-              var vw = innerWidth;
-              cards.forEach(function (c, i) {
-                var q = Math.min(1, Math.max(0, (p - i * 0.17) / 0.49));
-                var e = -(Math.cos(Math.PI * q) - 1) / 2; e = e * (2 - e) * 0.6 + e * 0.4; var k = 1 - e;
-                var left = row.getBoundingClientRect().left + (c.offsetParent === row ? c.offsetLeft : c.offsetLeft - row.offsetLeft);
-                c.style.transform = q >= 1 ? '' : 'translate3d(' + ((vw - left + 40) * k).toFixed(1) + 'px,0,0) rotate(' + (R[i % 4] * k).toFixed(2) + 'deg)';
+          // Entrance: every card rises and fades in the same way, one after another when side by side
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            row.classList.add('sv-anim');
+            var io = new IntersectionObserver(function (es) {
+              es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, n) {
+                var wide = innerWidth >= 640;
+                e.target.style.setProperty('--d', (wide ? n * 0.12 : 0) + 's');
+                e.target.classList.add('is-in'); io.unobserve(e.target);
               });
-            };
-            var frame = function () {
-              cur += (tgt - cur) * 0.06;
-              if (Math.abs(tgt - cur) < 0.0008) cur = tgt;
-              apply(cur);
-              if (cur !== tgt) requestAnimationFrame(frame); else run = false;
-            };
-            var tilt = function () {
-              tk = false;
-              var top = row.getBoundingClientRect().top, vh = innerHeight;
-              tgt = Math.min(1, Math.max(0, (vh * 0.92 - top) / (vh * 0.5)));
-              if (cur < 0) cur = tgt;
-              if (!run) { run = true; requestAnimationFrame(frame); }
-            };
-            var tick0 = function () { if (!tk) { tk = true; requestAnimationFrame(tilt); } };
-            addEventListener('scroll', tick0, { passive: true });
-            addEventListener('resize', tilt); tilt();
+            }, { threshold: 0.15 });
+            cards.forEach(function (c) { io.observe(c); });
           }
           // Photos are sized to the expanded width once, so the card just reveals more of a still image (no zoom).
           function sizeImgs() {
@@ -397,8 +378,11 @@ const kmNow = kmBase + kmDays * kmRate;
           cards.forEach(function (c) {
             var ht; c.addEventListener('mouseenter', function () { clearTimeout(ht); ht = setTimeout(function () { if (c.matches(':hover')) set(c); }, 140); });
             c.addEventListener('mouseleave', function () { clearTimeout(ht); });
-            c.addEventListener('focus', function () { set(c); });
-            c.addEventListener('click', function () { set(c); });
+            c.addEventListener('focusin', function () { set(c); });
+            // on wide touch screens the first tap opens the card, the second one follows the link
+            var wasOpen = true;
+            c.addEventListener('pointerdown', function () { wasOpen = c.classList.contains('is-active'); });
+            c.addEventListener('click', function (e) { if (!wasOpen && innerWidth >= 1024 && matchMedia('(hover: none)').matches) e.preventDefault(); wasOpen = true; set(c); });
             c.addEventListener('pointermove', function (e) {
               var r = c.getBoundingClientRect();
               c.style.setProperty('--mx', (e.clientX - r.left) + 'px');

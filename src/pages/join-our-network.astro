@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
+import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import d from '../data/home.json';
@@ -15,21 +16,13 @@ const labelCls = 'grid gap-1.5 text-sm font-medium';
 <Base title={n.seo.title} description={n.seo.description} path="/join-our-network">
   <SiteNav />
 
-  <!-- INTRO -->
-  <section data-reveal data-nav-dark class="relative isolate flex min-h-[84svh] items-end overflow-hidden bg-[#050b1f] text-white">
-    <img src={n.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%]" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(4,9,30,.82) 0%,rgba(4,9,30,.55) 45%,rgba(4,9,30,.92) 100%),radial-gradient(ellipse 70% 60% at 0% 100%,rgba(4,9,30,.8),transparent 70%)"></div>
-    <div class="container-x w-full pb-16 pt-40 lg:pb-24">
-      <span class:list={[eyebrow, 'text-white/75']}><span class="h-2 w-2 bg-white"></span>{n.intro.tag}</span>
-      <h1 class="mt-6 max-w-[15ch] font-display text-[clamp(2.8rem,7vw,6.6rem)] font-medium leading-[1] tracking-tight">{n.intro.title}</h1>
-      <p class="mt-7 max-w-xl text-[15px] leading-relaxed text-white/80 lg:text-lg">{n.intro.text}</p>
-      <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
-        {n.tabs.map((t, i) => (
-          <a href={`#${t.id}`} data-jump={t.id} class:list={['btn group/btn', i === 0 ? 'bg-white text-neutral-950 hover:bg-neutral-200' : 'border border-white/60 bg-[#040b2c]/55 text-white backdrop-blur-sm hover:bg-white hover:text-neutral-950']}>{t.label} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <PageBanner image={n.intro.image} tag={n.intro.tag} title={n.intro.title} text={n.intro.text} imgPhone="50%_60%" imgDesk="50%_60%">
+  <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
+    {n.tabs.map((t, i) => (
+      <a href={`#${t.id}`} data-jump={t.id} class:list={['btn group/btn', i === 0 ? 'bg-white text-neutral-950 hover:bg-neutral-200' : 'border border-white/60 bg-[#040b2c]/55 text-white backdrop-blur-sm hover:bg-white hover:text-neutral-950']}>{t.label} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
+    ))}
+  </div>
+  </PageBanner>
 
   <main id="main" class="relative z-10 bg-white">
     <section id="network" data-reveal class="py-20 lg:py-32">
@@ -88,7 +81,7 @@ const labelCls = 'grid gap-1.5 text-sm font-medium';
             <p class="net-err mt-3 hidden text-sm font-medium text-red-600"></p>
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" data-send="wa" class="btn btn-brand group/btn"><Icon name="whatsapp" size={18} /> {n.drivers.form.button}</button>
-              <button type="button" data-send="mail" class="btn border border-neutral-300 bg-white text-neutral-800 hover:border-brand hover:text-brand"><Icon name="mail" size={18} /> {n.drivers.form.mail}</button>
+              <button type="button" data-send="mail" class="btn btn-outline"><Icon name="mail" size={18} /> {n.drivers.form.mail}</button>
             </div>
             <p class="mt-4 text-xs text-neutral-500">{n.drivers.form.note}</p>
             <p class="mt-3 text-xs text-neutral-500">We read every enquiry and reply as soon as we can, by WhatsApp or email.</p>
@@ -143,7 +136,7 @@ const labelCls = 'grid gap-1.5 text-sm font-medium';
             <p class="net-err mt-3 hidden text-sm font-medium text-red-600"></p>
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" data-send="wa" class="btn btn-brand group/btn"><Icon name="whatsapp" size={18} /> {n.partners.form.button}</button>
-              <button type="button" data-send="mail" class="btn border border-neutral-300 bg-white text-neutral-800 hover:border-brand hover:text-brand"><Icon name="mail" size={18} /> {n.partners.form.mail}</button>
+              <button type="button" data-send="mail" class="btn btn-outline"><Icon name="mail" size={18} /> {n.partners.form.mail}</button>
             </div>
             <p class="mt-4 text-xs text-neutral-500">{n.partners.form.note}</p>
             <p class="mt-3 text-xs text-neutral-500">We read every enquiry and reply as soon as we can, by WhatsApp or email.</p>

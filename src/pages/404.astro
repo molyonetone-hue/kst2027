@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteClosing from '../components/SiteClosing.astro';
+import QuoteDialog from '../components/QuoteDialog.astro';
+---
+<Base title="Page not found | Kasi Transport" description="This page could not be found. Go to the Kasi Transport home page or contact our team." path="/404">
+  <SiteNav />
+
+  <main id="main" class="relative z-10 bg-white">
+    <section data-nav-dark class="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-[#050b1f] py-32 text-white">
+      <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:radial-gradient(ellipse 60% 55% at 80% 20%,rgba(47,107,255,.28),transparent 70%)"></div>
+      <div class="container-x w-full">
+        <p class="font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-[#7fa8ff]">Error 404</p>
+        <h1 class="mt-6 max-w-[14ch] font-display text-[clamp(2.8rem,6vw,5.6rem)] font-medium leading-[1.04] tracking-tight">This road doesn't go anywhere.</h1>
+        <p class="mt-7 max-w-md text-[15px] leading-relaxed text-white/75 lg:text-lg">The page you were looking for has moved or does not exist.</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/" data-cta="404-home" class="btn bg-white text-[#0a1748] hover:bg-white/90">Back to home <Icon name="arrow" size={18} /></a>
+          <a href="/contact" data-cta="404-contact" class="btn border border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20">Contact us <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteClosing />
+  <QuoteDialog />
+</Base>

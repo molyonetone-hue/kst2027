@@ -4,7 +4,7 @@
     "description": "Lorries, pallet trucks, container movers, cranes, towing and refrigerated vehicles explained in plain language. Find the right truck and request a quote."
   },
   "intro": {
-    "tag": "Our fleet",
+    "tag": "Our trucks",
     "title": "The right vehicle for every load.",
     "text": "From a small truck for urgent parcels to a prime mover for shipping containers, here is what we can send, and what each one is best for.",
     "image": "/images/about-banner-v5.webp"
@@ -333,7 +333,7 @@
     "cta": "Request a quote"
   },
   "glance": {
-    "tag": "Our vehicles",
+    "tag": "Our trucks",
     "title": "Every vehicle we have.",
     "text": "What each one is, what it is good for and what it carries.",
     "help": "Not sure which one?",

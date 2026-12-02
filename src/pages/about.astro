@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SiteNav from '../components/SiteNav.astro';
+import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
 import QuoteDialog from '../components/QuoteDialog.astro';
 import d from '../data/home.json';
@@ -13,16 +14,7 @@ const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold 
 <Base title={a.seo.title} description={a.seo.description} path="/about">
   <SiteNav />
 
-  <!-- INTRO -->
-  <section data-reveal data-nav-dark class="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#050b1f] text-white">
-    <img src={a.intro.image} alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-[58%] w-full object-cover object-[76%_60%] [mask-image:linear-gradient(to_bottom,#000_78%,transparent)] lg:h-full lg:object-[50%_60%] lg:[mask-image:none]" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(5,11,31,.35) 0%,transparent 35%,transparent 55%,rgba(5,11,31,.55) 100%),radial-gradient(ellipse 60% 70% at 0% 90%,rgba(5,11,31,.65),transparent 70%)"></div>
-    <div class="container-x w-full pb-16 pt-40 lg:pb-24">
-      <span class:list={[eyebrow, 'text-white/75']}><span class="h-2 w-2 bg-white"></span>{a.intro.tag}</span>
-      <h1 class="mt-6 max-w-[14ch] font-display text-[clamp(2.8rem,5vw,5.4rem)] font-medium leading-[1] tracking-tight">{a.intro.title}</h1>
-      <p class="mt-7 max-w-xl text-[15px] leading-relaxed text-white/80 lg:text-lg">{a.intro.text}</p>
-    </div>
-  </section>
+  <PageBanner image={a.intro.image} tag={a.intro.tag} title={a.intro.title} text={a.intro.text} imgPhone="76%_60%" imgDesk="50%_60%" />
 
   <main id="main" class="relative z-10 bg-white">
     <!-- BELIEF (words darken as you scroll) -->
@@ -147,42 +139,22 @@ const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold 
       </div>
     </section>
 
-    <!-- START TO FINISH: a route that fills as you scroll, each stop lighting up in turn -->
-    <section data-reveal class="rt-sec py-24 lg:py-36">
-      <div class="container-x">
-        <span class:list={[eyebrow, 'text-neutral-700']}><span class="h-2 w-2 bg-brand"></span>{a.process.tag}</span>
-        <h2 class="mt-6 max-w-[16ch] text-balance font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[1.02] tracking-tight text-neutral-950">{a.process.title}</h2>
-        <ol id="route" class="rt mt-14 lg:mt-24" style={`--n:${a.process.steps.length}`}>
-          <li class="rt-track" aria-hidden="true"><span class="rt-fill"></span><span class="rt-dot"></span></li>
-          {a.process.steps.map((s, i) => (
-            <li class="rt-step">
-              <span class="rt-node" aria-hidden="true"></span>
-              <div>
-                <h3 class="rt-name">{s.title}</h3>
-                <p class="rt-text">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <!-- DRIVE WITH US (drivers only; partners are covered by the closing call to action) -->
-    <section id="drive" data-reveal class="dv py-28 lg:py-44">
-      <div class="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-28">
-        <div>
+    <!-- GROW WITH KST: grey band like the other sections, copy on the left and the cab photo standing tall on the right -->
+    <section id="drive" data-reveal class="dv dv6 py-24 lg:py-36">
+      <div class="container-x dv6-grid">
+        <div class="dv6-copy">
           <span class:list={[eyebrow, 'text-neutral-700']}><span class="h-2 w-2 bg-brand"></span>{a.drive.tag}</span>
-          <h2 class="dv-title" data-no-reveal aria-label={a.drive.title}>
+          <h2 class="dv-title dv6-title" data-no-reveal aria-label={a.drive.title}>
             {a.drive.title.split(' ').map((w, i) => <span class="dv-mask" aria-hidden="true"><span class="dv-word" style={`--i:${i}`}>{w}</span></span>)}
           </h2>
-          <p class="mt-8 max-w-[26rem] text-[15px] leading-[1.85] text-neutral-600">{a.drive.text}</p>
-          <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a href="/join-our-network#drivers" data-cta="about-driver" class="btn btn-brand group/btn">{a.drive.cta} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
-            <a href={wa(a.drive.waText)} target="_blank" rel="noopener" data-cta="about-driver-whatsapp" class="dv-wa"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
+          <p class="dv6-text">{a.drive.text}</p>
+          <div class="dv6-cta">
+            <a href="/join-our-network#drivers" data-cta="about-driver" class="btn btn-brand group/btn">{a.drive.cta} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrowUpRight" size={18} /></span></a>
+            <a href={wa(a.drive.waText)} target="_blank" rel="noopener" data-cta="about-driver-whatsapp" class="btn btn-outline"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
           </div>
         </div>
-        <figure class="dv-fig">
-          <img src={a.drive.image} alt="Kasi Transport team member beside a lorry at a loading dock" loading="lazy" class="dv-img" />
+        <figure class="dv4-fig dv6-fig">
+          <img id="dv4-img" src={a.drive.image} alt="View from a lorry cab approaching a toll plaza at dusk" loading="lazy" />
         </figure>
       </div>
     </section>
@@ -229,27 +201,21 @@ const eyebrow = 'flex items-center gap-3 font-display text-[12px] font-semibold 
         ar.forEach(function (r, k) { r.addEventListener('mouseenter', function () { aset(k); }); });
         apaint();
       }
-      // Start to finish: scroll position drives the route line; stops light up as it passes
-      var route = document.getElementById('route');
-      if (route) {
-        var stops = [].slice.call(route.querySelectorAll('.rt-step')), rtk = false;
-        var rpaint = function () {
-          rtk = false;
-          var first = stops[0], last = stops[stops.length - 1], wide = innerWidth >= 1024;
-          var len = wide ? last.offsetLeft - first.offsetLeft : last.offsetTop - first.offsetTop;
-          var r = route.getBoundingClientRect(), vh = innerHeight;
-          var t = wide ? (vh * 0.85 - r.top) / (vh * 0.5) : (vh * 0.65 - r.top) / len;
-          t = reduce ? 1 : Math.min(1, Math.max(0, t));
-          route.style.setProperty('--len', len + 'px');
-          route.style.setProperty('--p', t.toFixed(4));
-          stops.forEach(function (s, k) { s.classList.toggle('is-on', t * len >= (wide ? s.offsetLeft - first.offsetLeft : s.offsetTop - first.offsetTop) - 2); });
-        };
-        addEventListener('scroll', function () { if (!rtk) { rtk = true; requestAnimationFrame(rpaint); } }, { passive: true });
-        addEventListener('resize', rpaint); addEventListener('load', rpaint); rpaint();
-      }
-      // Drive with us: headline words rise and the photo wipes in once on screen
+      // Grow with KST: headline words rise once the section is on screen
       var drv = document.getElementById('drive');
       if (drv) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { drv.classList.add('is-seen'); o.disconnect(); } }, { threshold: 0.2 }).observe(drv);
+      // Grow with KST: the cab photo drifts a little as you scroll past
+      var dimg = document.getElementById('dv4-img');
+      if (dimg && !reduce) {
+        var dfig = dimg.parentElement, dtk = false;
+        var dmove = function () {
+          dtk = false; var r = dfig.getBoundingClientRect(), vh = innerHeight;
+          var t = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+          dimg.style.transform = 'translate3d(0,' + ((0.5 - t) * 9).toFixed(2) + '%,0)';
+        };
+        addEventListener('scroll', function () { if (!dtk) { dtk = true; requestAnimationFrame(dmove); } }, { passive: true });
+        addEventListener('resize', dmove); dmove();
+      }
       // Journey: full-screen pinned stage, the milestone follows scroll position
       var track = document.getElementById('jt-track');
       if (track) {

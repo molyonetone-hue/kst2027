@@ -119,7 +119,7 @@
         "bio": "Works with Kasi Transport as a strategic business partner, bringing parcel forwarding and distribution experience from his own business, Birdzo Parcel.",
         "link": "https://birdzoparcel.com/",
         "linkLabel": "Visit Birdzo Parcel",
-        "photo": "/images/team-saravin.webp"
+        "photo": "/images/team-saravin-v2.webp"
       },
       {
         "name": "Sathiakumar",
@@ -132,11 +132,13 @@
       },
       {
         "name": "Nazia",
+        "photo": "/images/team-nazia.webp",
         "role": "Operations & Driver Coordination",
         "bio": "Coordinates daily transport operations, driver schedules and job movements to keep deliveries and transport activities running smoothly."
       },
       {
         "name": "Kovindran",
+        "photo": "/images/team-kovindran.webp",
         "role": "Logistics Coordinator",
         "bio": "Coordinates transport schedules, driver assignments and daily job movements while keeping customers, drivers and operations aligned."
       },
@@ -184,7 +186,7 @@
     "tag": "Grow with KST",
     "title": "Drive your career forward.",
     "text": "Interested in driving for Kasi Transport? Tell us about your licence and experience, and our team will be in touch. Own or operate vehicles? You can register as a transport partner just below.",
-    "image": "/images/career-drive-v2.webp",
+    "image": "/images/drive-cab-2.webp",
     "cta": "Apply as a driver",
     "waText": "Hi Kasi Transport, I'm interested in a driver position."
   }

@@ -1,18 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/SiteNav.astro';
+import PageBanner from '../components/PageBanner.astro';
 import SiteClosing from '../components/SiteClosing.astro';
 import QuoteDialog from '../components/QuoteDialog.astro';
 ---
 <Base title="Privacy & Website Terms | Kasi Transport" description="How Kasi Transport handles the personal details you send us, and the basic terms for using this website." path="/privacy">
   <SiteNav />
-  <section data-nav-dark class="bg-[#0b0d12] pb-16 pt-36 text-white lg:pb-24 lg:pt-48">
-    <div class="container-x">
-      <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70"><span class="h-2 w-2 bg-white"></span>Legal</span>
-      <h1 class="mt-6 max-w-[14ch] font-display text-[clamp(2.6rem,6vw,5.2rem)] font-medium leading-[1] tracking-tight">Privacy and website terms.</h1>
-      <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 lg:text-lg">In plain words: what we collect, why, and what we do with it.</p>
-    </div>
-  </section>
+  <PageBanner image="/images/cta-fleet-v2.webp" tag="Legal" title="Privacy and website terms." text="In plain words: what we collect, why, and what we do with it." imgPhone="60%_100%" imgDesk="50%_100%" />
   <main id="main" class="relative z-10 bg-white">
     <div class="container-x py-16 lg:py-24">
       <div class="border-b border-neutral-300">

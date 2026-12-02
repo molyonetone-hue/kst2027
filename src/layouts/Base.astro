@@ -38,8 +38,8 @@ const ld = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a1748" />
-    <link rel="canonical" href={site + path} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {path === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={site + path} />}
+    {path !== '/404' && <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_MY" />
     <meta property="og:site_name" content={d.site.name} />
@@ -97,7 +97,7 @@ const ld = {
         scrollTo(0, 0);
         var start = performance.now(), loaded = document.readyState === 'complete';
         window.addEventListener('load', function () { loaded = true; });
-        // intro plays ~2.8s (longer only if the page is slow), the road lights flare, then it fades into the hero
+        // intro plays about 1s (longer only if the page is slow), the road lights flare, then it fades into the hero
         function finish() {
           pre.classList.add('is-boost');
           setTimeout(function () {
@@ -105,11 +105,11 @@ const ld = {
             pre.classList.add('is-leaving');
             scrollTo(0, 0);
             html.classList.remove('is-loading');
-            setTimeout(function () { pre.remove(); }, 2200);
-          }, 500);
+            setTimeout(function () { pre.remove(); }, 1400);
+          }, 350);
         }
         (function wait() {
-          if (performance.now() - start >= 3300 && loaded) finish(); else setTimeout(wait, 80);
+          if ((performance.now() - start >= 1800 && loaded) || performance.now() - start >= 4000) finish(); else setTimeout(wait, 80);
         })();
       })();
     </script>
@@ -117,7 +117,7 @@ const ld = {
       (function () {
         // Phones/tablets: soft rise-in for card groups that desktop animates with hover or pinning
         if (matchMedia('(min-width: 1024px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var sel = '.svc-card, .gl-tile, .val-col, .eng-col, .ind-row, .sg-card, .footer-reveal .container-x > *';
+        var sel = '.gl-tile, .val-col, .eng-col, .ind-row, .sg-card, .footer-reveal .container-x > *';
         var go = function () {
           var els = [].slice.call(document.querySelectorAll(sel)).filter(function (e) { return !e.closest('[class*="rv-"]') && !e.className.toString().match(/rv-|lg-anim/); });
           if (!els.length) return;
