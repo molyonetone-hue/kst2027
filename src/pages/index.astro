@@ -16,10 +16,14 @@ const aboutParts = d.about.text.split(/(1996|2005)/);
 let wIdx = 0;
 const aboutWords = aboutParts.flatMap((t, i) => t.split(/(\s+)/).filter(Boolean).map((w) => (/^\s+$/.test(w) ? { sp: true } : { w, hl: i % 2 === 1, i: wIdx++ })));
 const titleWords = d.about.title.split(' ');
+// {years} in the headline counts from 1996 (Malaysia time), so it moves up by itself every January
+const ROOTS = 1996;
+const years = new Date(Date.now() + 8 * 3600e3).getUTCFullYear() - ROOTS;
+const heroTitle = d.hero.title.replace('{years}', String(years));
 // "30 Years of …" is set as a big rolling number beside two lines of text
-const lead = d.hero.title.match(/^(\d+)\s+([\s\S]+)$/);
+const lead = heroTitle.match(/^(\d+)\s+([\s\S]+)$/);
 const leadDigits = lead ? lead[1].split('').map(Number) : [];
-const heroLines = (lead ? lead[2] : d.hero.title).split('\n');
+const heroLines = (lead ? lead[2] : heroTitle).split('\n');
 let sIdx = 0;
 const subTokens = d.hero.subtitle.split(/(\s+)/).filter(Boolean).map((t) => (/^\s+$/.test(t) ? { sp: t } : { w: t, i: sIdx++ }));
 // Real image sizes, so every poster reserves its space before it loads (no empty or jumping carousel)
@@ -52,7 +56,7 @@ const kmDays = Math.max(0, Math.floor((Date.now() + 8 * 36e5) / 864e5) - Date.pa
 const kmNow = kmBase + kmDays * kmRate;
 ---
 
-<Base title="Puchong Lorry & Logistics Company | Kasi Transport Malaysia" description="Puchong lorry and logistics company with transport roots since 1996. Linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp." pageType="WebPage" imageAlt="Kasi Transport lorries on the road at night">
+<Base title="Puchong Lorry & Logistics Company | Kasi Transport Malaysia" description="Puchong lorry and logistics company with transport roots since 1996. Linehaul, commercial cargo and event transport across Peninsular Malaysia. Request a quote on WhatsApp." pageType="WebPage" imageAlt="Kasi Transport trucks on the road at night">
   <!-- HERO -->
   <SiteNav home />
   <div id="hero-wrap" class="relative">
@@ -95,7 +99,7 @@ const kmNow = kmBase + kmDays * kmRate;
           <span class="hp-eline h-[3px] w-10 bg-white shadow-[0_1px_6px_rgba(0,0,0,0.35)] lg:w-16"></span>
           <span class="hp-etext font-display whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.26em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45),0_0_2px_rgba(0,0,0,0.3)] sm:text-[12px] sm:tracking-[0.32em] lg:text-[13px]">{d.hero.eyebrow}</span>
         </div>
-        <h1 id="hero-h1" aria-label={d.hero.title.replace('\n', ' ')} class="hero-lock w-fit font-medium [text-shadow:0_2px_24px_rgba(5,11,31,.7),0_0_2px_rgba(5,11,31,.35)] will-change-transform">
+        <h1 id="hero-h1" aria-label={heroTitle.replace('\n', ' ')} data-years={d.hero.title.startsWith('{years}') ? years : undefined} data-roots={ROOTS} class="hero-lock w-fit font-medium [text-shadow:0_2px_24px_rgba(5,11,31,.7),0_0_2px_rgba(5,11,31,.35)] will-change-transform">
           {lead && (
             <span class="hero-num" aria-hidden="true">
               {leadDigits.map((n, i) => (
@@ -116,6 +120,24 @@ const kmNow = kmBase + kmDays * kmRate;
             })}
           </span>
         </h1>
+        <script is:inline>
+          // The page is built once, so refresh the year count in the browser if a new year has started since
+          (function () {
+            var h = document.getElementById('hero-h1'), was = h && +h.dataset.years; if (!was) return;
+            var now = new Date(Date.now() + 8 * 3600e3).getUTCFullYear() - +h.dataset.roots, box = h.querySelector('.hero-num');
+            if (now <= was || !box) return;
+            var first = box.firstElementChild;
+            box.innerHTML = '';
+            String(now).split('').forEach(function (ch, i) {
+              var o = first.cloneNode(true), col = o.firstElementChild, n = +ch;
+              col.style.setProperty('--n', 10 + n); col.style.setProperty('--k', i);
+              var cell = col.firstElementChild; col.innerHTML = '';
+              for (var v = 0; v < 11 + n; v++) { var c = cell.cloneNode(false); c.textContent = v % 10; col.appendChild(c); }
+              box.appendChild(o);
+            });
+            h.setAttribute('aria-label', h.getAttribute('aria-label').replace(String(was), String(now)));
+          })();
+        </script>
         <p id="hero-sub" class="hero-in hp-step mt-4 whitespace-pre-line max-w-[78vw] sm:max-w-[28rem] text-[13.5px] leading-relaxed text-white/90 sm:text-base lg:max-w-[48vw] lg:leading-[1.55] lg:[font-size:clamp(15px,1.15vw,19px)]" style="--d:1.6s">{subTokens.map((o) => (o.sp ? o.sp : <span class="hp-w" style={`--i:${o.i}`}>{o.w}</span>))}</p>
         <div id="hero-cta" class="hero-in hp-step mt-6 flex flex-wrap items-center gap-3 min-[1360px]:absolute min-[1360px]:bottom-12 min-[1360px]:right-20 min-[1360px]:mt-0" style="--d:1.9s">
           <a href="#contact" data-quote data-cta="hero-quote" style="--i:0" class="hp-btn btn group/btn bg-white text-[#0a1748] hover:bg-white/90">{d.hero.ctaPrimary} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
@@ -431,7 +453,7 @@ const kmNow = kmBase + kmDays * kmRate;
         <g fill="#ffffff" opacity=".06">{map.states.map((st) => <path d={st.d} />)}</g>
       </svg>
       <div class="container-x">
-        <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-[#7fa8ff]"><span class="h-2 w-2 bg-[#7fa8ff]"></span>{d.coverage.tag}</span>
+        <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-[#8fb2ff]"><span class="h-2 w-2 bg-[#8fb2ff]"></span>{d.coverage.tag}</span>
         <div class="mt-6 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
           <h2 class="max-w-[12ch] font-display text-[clamp(2.4rem,5.2vw,4.8rem)] font-medium leading-[1.02] tracking-tight">{d.coverage.title}</h2>
           <div class="max-w-md lg:pb-2">
@@ -444,7 +466,7 @@ const kmNow = kmBase + kmDays * kmRate;
           <p class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">{d.coverage.bigIntro}</p>
           <div class="mt-5 flex flex-wrap items-baseline gap-x-4 font-display font-medium leading-none tracking-tight">
             <span aria-hidden="true" class="cov-km text-[clamp(3rem,10.5vw,9.6rem)]"><span id="km-total" data-count={kmNow} data-base={kmBase} data-rate={kmRate} data-from={d.coverage.bigStartDate}>{kmNow.toLocaleString('en-US')}</span>{d.coverage.bigSuffix}</span>
-            <span aria-hidden="true" class="text-[clamp(1.4rem,3vw,2.6rem)] text-[#7fa8ff]">{d.coverage.bigUnit}</span>
+            <span aria-hidden="true" class="text-[clamp(1.4rem,3vw,2.6rem)] text-[#8fb2ff]">{d.coverage.bigUnit}</span>
             <span class="sr-only"><span id="km-sr">{kmNow.toLocaleString('en-US')}</span>{d.coverage.bigSuffix} {d.coverage.bigUnit}</span>
             <script is:inline>
               (function () {
@@ -462,14 +484,14 @@ const kmNow = kmBase + kmDays * kmRate;
         </div>
 
         <div class="mt-20 lg:mt-28">
-          <span class="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fa8ff]"><span class="h-px w-8 bg-[#7fa8ff]"></span>{d.coverage.regionsLabel}</span>
+          <span class="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8fb2ff]"><span class="h-px w-8 bg-[#8fb2ff]"></span>{d.coverage.regionsLabel}</span>
           <p class="mt-7 max-w-[72rem] font-display text-[clamp(1.6rem,3.2vw,2.9rem)] font-medium leading-[1.3] tracking-tight">
-            {allRegions.map((r, i) => (<><span class="cov-r whitespace-nowrap transition-colors duration-300 hover:text-white">{r}</span>{i < allRegions.length - 1 && <><span class="ml-[0.3em] text-[#7fa8ff]">/</span>{' '}</>}</>))}
+            {allRegions.map((r, i) => (<><span class="cov-r whitespace-nowrap transition-colors duration-300 hover:text-white">{r}</span>{i < allRegions.length - 1 && <><span class="ml-[0.3em] text-[#8fb2ff]">/</span>{' '}</>}</>))}
           </p>
           <div class="mt-9 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/15 pt-6">
-            <span class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fa8ff]">{d.coverage.crossTag}</span>
+            <span class="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8fb2ff]">{d.coverage.crossTag}</span>
             <p class="font-display text-[clamp(1.2rem,2vw,1.6rem)] font-medium tracking-tight text-white/70">
-              {crossBorder.map((r, i) => (<><span>{r}</span>{i < crossBorder.length - 1 && <><span class="ml-[0.3em] text-[#7fa8ff]">/</span>{' '}</>}</>))}
+              {crossBorder.map((r, i) => (<><span>{r}</span>{i < crossBorder.length - 1 && <><span class="ml-[0.3em] text-[#8fb2ff]">/</span>{' '}</>}</>))}
             </p>
           </div>
         </div>

@@ -55,7 +55,7 @@
     }
   ],
   "hero": {
-    "title": "30 Years of Keeping\nBusinesses Moving.",
+    "title": "{years} Years of Keeping\nBusinesses Moving.",
     "subtitle": "Scheduled linehaul, commercial transport and event logistics across\nPeninsular Malaysia, Singapore and Thailand.",
     "eyebrow": "Transport Roots Since 1996",
     "ctaPrimary": "Request a quote",
@@ -378,7 +378,7 @@
       },
       {
         "title": "Subcontract with KST",
-        "text": "Own lorries or run a transport company? Register your interest and join the Kasi transport network.",
+        "text": "Own trucks or run a transport company? Register your interest and join the Kasi transport network.",
         "cta": "Register as a partner",
         "type": "link",
         "waText": "Hi Kasi Transport, I'd like to register my vehicles as a transport partner.",

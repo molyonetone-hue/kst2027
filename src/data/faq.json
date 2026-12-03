@@ -2,7 +2,7 @@
   "home": {
     "title": "Questions we get asked.",
     "items": [
-      { "q": "What does Kasi Transport do?", "a": "Kasi Transport is a lorry and logistics company based in Puchong, Selangor. We provide scheduled linehaul and contract logistics, commercial cargo transport, event and production logistics, and specialised transport across Peninsular Malaysia." },
+      { "q": "What does Kasi Transport do?", "a": "Kasi Transport is a truck and logistics company based in Puchong, Selangor. We provide scheduled linehaul and contract logistics, commercial cargo transport, event and production logistics, and specialised transport across Peninsular Malaysia." },
       { "q": "Where is Kasi Transport located?", "a": "Our head office is at No. 56G, Jalan SP 3/5, Taman Saujana Puchong, 47100 Puchong, Selangor, Malaysia. You can reach us on +60 14-233 7977 (phone and WhatsApp) or info@kasitransport.com.my." },
       { "q": "Which areas do you cover?", "a": "We transport to any address across Peninsular Malaysia, covering 13 regions from Perlis to Johor. That includes Selangor, Kuala Lumpur, Penang, Johor and the East Coast. Cross-border enquiries for Singapore and Thailand are welcome." },
       { "q": "How long has Kasi Transport been operating?", "a": "Our transport roots go back to 1996, and Kasi Transport was established in 2005. We run a company-operated fleet alongside a network of transport partners." },
@@ -32,8 +32,8 @@
     "title": "Questions from drivers and partners.",
     "items": [
       { "q": "How do I apply to drive for Kasi Transport?", "a": "Fill in the driver application on this page. It opens in WhatsApp or your email app, ready to send. Our team will call you to talk through your experience, discuss the roles available and, if it is a fit, schedule your first runs." },
-      { "q": "What do you look for in a lorry driver?", "a": "A valid driving licence for the vehicle you drive, punctuality and reliability, a safety-first approach, honesty and respect with customers and colleagues, and willingness to work to schedules including overnight runs." },
-      { "q": "Can I register my own lorry as a transport partner?", "a": "Yes. Owner-drivers, lorry owners, small transport businesses and fleet operators can register to join our network and work alongside our company-operated fleet on linehaul, commercial and event transport." }
+      { "q": "What do you look for in a truck driver?", "a": "A valid driving licence for the vehicle you drive, punctuality and reliability, a safety-first approach, honesty and respect with customers and colleagues, and willingness to work to schedules including overnight runs." },
+      { "q": "Can I register my own truck as a transport partner?", "a": "Yes. Owner-drivers, truck owners, small transport businesses and fleet operators can register to join our network and work alongside our company-operated fleet on linehaul, commercial and event transport." }
     ]
   }
 }

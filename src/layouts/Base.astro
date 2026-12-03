@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import d from '../data/home.json';
 import Icon from '../components/Icon.astro';
-const { title, description, path = '/', image = '/images/hero-bg-prev.jpg', imageAlt = 'Kasi Transport lorries at night', pageType = 'WebPage' } = Astro.props;
+const { title, description, path = '/', image = '/images/hero-bg-prev.jpg', imageAlt = 'Kasi Transport trucks at night', pageType = 'WebPage' } = Astro.props;
 const site = 'https://kasitransport.com.my';
 const crumbNames = { '/about': 'About Us', '/what-we-do': 'Services', '/fleet': 'Our Trucks', '/join-our-network': 'Drivers & Partners', '/contact': 'Contact', '/privacy': 'Privacy' };
 const crumbs = path !== '/' && crumbNames[path] ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' }, { '@type': 'ListItem', position: 2, name: crumbNames[path], item: site + path }] } : null;

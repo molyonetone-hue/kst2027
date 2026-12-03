@@ -64,7 +64,7 @@
   "partners": {
     "tag": "Transport partnerships",
     "title": "Your fleet. More opportunities.",
-    "text": "Own a lorry or run a transport company? Join the Kasi transport network and work alongside our company-operated fleet.",
+    "text": "Own a truck or run a transport company? Join the Kasi transport network and work alongside our company-operated fleet.",
     "whoTitle": "Who can join",
     "who": [
       {
@@ -73,7 +73,7 @@
         "icon": "truck"
       },
       {
-        "title": "Lorry owners",
+        "title": "Truck owners",
         "text": "You own vehicles and have drivers to run them.",
         "icon": "box"
       },
