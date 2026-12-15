@@ -75,12 +75,24 @@
         "logo": "/images/clients/hitman.webp"
       },
       {
-        "name": "D8 Projects",
-        "logo": "/images/clients/d8.webp"
-      },
-      {
         "name": "PFK Production",
         "logo": "/images/clients/pfk.webp"
+      },
+      {
+        "name": "6M Production",
+        "logo": "/images/clients/6m-production.webp"
+      },
+      {
+        "name": "Pixel World",
+        "logo": "/images/clients/pixel-world.webp"
+      },
+      {
+        "name": "Sega Irama",
+        "logo": "/images/clients/sega-irama.webp"
+      },
+      {
+        "name": "Fajar Baiduri Empire",
+        "logo": "/images/clients/fajar-baiduri.webp"
       }
     ],
     "person": {
