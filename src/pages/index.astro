@@ -30,6 +30,15 @@ const subTokens = d.hero.subtitle.split(/(\s+)/).filter(Boolean).map((t) => (/^\
 const posters = await Promise.all(d.record.posters.filter((p) => p.image).map(async (p) => {
   try { const m = await sharp('public' + p.image).metadata(); return { ...p, w: m.width, h: m.height }; } catch { return { ...p, w: 480, h: 640 }; }
 }));
+// Client logos are sized by area, not height, so wide and square marks look equally big
+const clients = await Promise.all(d.about.clients.map(async (c) => {
+  if (!c.logo) return c;
+  try {
+    const m = await sharp('public' + c.logo).metadata(), r = m.width / m.height;
+    const w = Math.min(152, Math.sqrt(4400 * r), 68 * r);
+    return { ...c, w: Math.round(w), h: Math.round(w / r) };
+  } catch { return { ...c, w: 96, h: 44 }; }
+}));
 // Six drifting columns; the first three (the phone view) already cover every poster
 const wallCols = posters.length ? [0, 6, 12, 3, 9, 15].map((start) => Array.from({ length: 6 }, (_, k) => posters[(start + k) % posters.length])) : [];
 // Light trails traced over the streaks already in this photo; skipped if the hero image changes
@@ -243,9 +252,9 @@ const kmNow = kmBase + kmDays * kmRate;
             <div class="ab-x mt-12 lg:mt-14" style="--xd:.7s">
               <div class="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">{d.about.clientsTitle}</div>
               <ul class="mt-4 flex flex-wrap items-center gap-x-10 gap-y-5">
-                {d.about.clients.map((c) => (
-                  <li class="ab-logo flex h-12 items-center" style={`--i:${d.about.clients.indexOf(c)}`}>
-                    {c.logo ? <img src={c.logo} alt={c.name} loading="lazy" class="max-h-11 w-auto max-w-[8.5rem] object-contain" /> : <span class="font-display text-xl font-bold uppercase tracking-wide text-neutral-800">{c.name}</span>}
+                {clients.map((c, i) => (
+                  <li class="ab-logo flex h-[4.25rem] items-center" style={`--i:${i}`}>
+                    {c.logo ? <img src={c.logo} alt={c.name} width={c.w} height={c.h} loading="lazy" class="object-contain" style={`width:${c.w}px;height:${c.h}px`} /> : <span class="font-display text-xl font-bold uppercase tracking-wide text-neutral-800">{c.name}</span>}
                   </li>
                 ))}
                 <li class="ab-logo font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-neutral-400" style={`--i:${d.about.clients.length}`}>{d.about.clientsMore}</li>
