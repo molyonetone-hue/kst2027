@@ -18,7 +18,7 @@ const labelCls = 'grid gap-1.5 text-sm font-medium';
 <Base title={n.seo.title} description={n.seo.description} path="/join-our-network" image="/images/drive-cab-2.webp" imageAlt="View from a Kasi Transport truck cab at a toll plaza">
   <SiteNav />
 
-  <PageBanner image={n.intro.image} tag={n.intro.tag} title={n.intro.title} text={n.intro.text} imgPhone="50%_60%" imgDesk="50%_60%">
+  <PageBanner image={n.intro.image} tag={n.intro.tag} title={n.intro.title} text={n.intro.text} imgPhone="60%_100%" imgDesk="50%_100%" shade>
   <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
     {n.tabs.map((t, i) => (
       <a href={`#${t.id}`} data-jump={t.id} class:list={['btn group/btn', i === 0 ? 'bg-white text-neutral-950 hover:bg-neutral-200' : 'border border-white/60 bg-[#040b2c]/55 text-white backdrop-blur-sm hover:bg-white hover:text-neutral-950']}>{t.label} <span class="transition-transform duration-300 group-hover/btn:translate-x-1"><Icon name="arrow" size={18} /></span></a>
