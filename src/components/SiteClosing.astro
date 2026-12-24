@@ -8,13 +8,13 @@ const linkFor = (c: (typeof d.closing.cards)[number]) => (c.type === 'mail' ? `m
   <!-- CLOSING CARDS + FOOTER -->
   <div id="contact">
     <section id="cta-sec" data-reveal class="relative isolate flex flex-col overflow-hidden bg-[#040b2c] pt-28 text-white lg:min-h-[max(100svh,calc(27vw_+_24rem))]">
-      <img id="cta-img" src="/images/cta-fleet-v2.webp" width="1672" height="941" alt="" loading="lazy" class="order-2 mt-6 h-[14rem] w-full object-cover object-[68%_bottom] [mask-image:linear-gradient(to_bottom,transparent,#000_30%)] will-change-transform lg:absolute lg:inset-0 lg:top-[12%] lg:-z-10 lg:mt-0 lg:h-full lg:object-bottom lg:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]" />
+      <img id="cta-img" src="/images/cta-fleet-v4.webp" width="1672" height="941" alt="" loading="lazy" class="order-2 mt-6 h-[14rem] w-full object-cover object-[68%_bottom] [mask-image:linear-gradient(to_bottom,transparent,#000_30%)] will-change-transform lg:absolute lg:inset-x-0 lg:-bottom-[5vw] lg:-z-10 lg:mt-0 lg:h-auto lg:object-bottom lg:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]" />
       <div id="cta-body" class="container-x relative z-10 w-full will-change-transform">
         <span class="flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-white/75"><span class="h-2 w-2 bg-white"></span>{d.closing.tag}</span>
         <div class="mt-5 grid gap-10 lg:grid-cols-[1fr_minmax(22rem,30rem)] lg:items-start lg:gap-16">
           <div>
             <h2 class="max-w-[9ch] font-display text-[clamp(3.4rem,8.4vw,8rem)] font-medium leading-[0.92] tracking-tighter">{d.closing.heading}</h2>
-            <p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">{d.closing.sub}</p>
+            <p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(4,11,44,0.9)]">{d.closing.sub}</p>
           </div>
           <div class="grid gap-3">
             {d.closing.cards.map((c) => (
