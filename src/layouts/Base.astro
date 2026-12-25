@@ -4,7 +4,7 @@ import d from '../data/home.json';
 import Icon from '../components/Icon.astro';
 const { title, description, path = '/', image = '/images/hero-bg-prev.jpg', imageAlt = 'Kasi Transport trucks at night', pageType = 'WebPage' } = Astro.props;
 const site = 'https://kasitransport.com.my';
-const crumbNames = { '/about': 'About Us', '/what-we-do': 'Services', '/fleet': 'Our Trucks', '/join-our-network': 'Drivers & Partners', '/contact': 'Contact', '/privacy': 'Privacy' };
+const crumbNames = { '/about': 'About Us', '/what-we-do': 'Services', '/fleet': 'Our Fleet', '/join-our-network': 'Drivers & Partners', '/contact': 'Contact', '/privacy': 'Privacy' };
 const crumbs = path !== '/' && crumbNames[path] ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' }, { '@type': 'ListItem', position: 2, name: crumbNames[path], item: site + path }] } : null;
 const pageLd = path === '/404' ? null : { '@context': 'https://schema.org', '@type': pageType, '@id': site + path + '#webpage', url: site + path, name: title, description, inLanguage: 'en-MY', dateModified: '2026-12-02', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' }, primaryImageOfPage: { '@type': 'ImageObject', url: site + image } };
 const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: d.site.name, inLanguage: 'en-MY', publisher: { '@id': site + '/#business' } };

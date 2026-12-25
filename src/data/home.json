@@ -38,7 +38,7 @@
       "href": "/what-we-do"
     },
     {
-      "label": "Our Trucks",
+      "label": "Our Fleet",
       "href": "/fleet"
     },
     {
@@ -50,17 +50,17 @@
       "href": "/contact"
     },
     {
-      "label": "WhatsApp Us",
+      "label": "WhatsApp us",
       "href": "#contact"
     }
   ],
   "hero": {
-    "title": "{years} Years of Keeping\nBusinesses Moving.",
-    "subtitle": "Scheduled linehaul, commercial transport and event logistics across\nPeninsular Malaysia, Singapore and Thailand.",
-    "eyebrow": "Transport Roots Since 1996",
-    "ctaPrimary": "Request a quote",
-    "ctaSecondary": "See our services",
-    "image": "/images/hero-bg-prev.jpg",
+    "title": "Three decades\non the road.",
+    "subtitle": "Since 1996, we've kept businesses moving with our own fleet, delivering scheduled linehaul, commercial transport and event logistics across Peninsular Malaysia.",
+    "eyebrow": "Kasi Transport · Puchong, Selangor",
+    "ctaPrimary": "Request a Quote",
+    "ctaSecondary": "Explore Our Services",
+    "image": "/images/hero-dusk-right.webp",
     "video": "",
     "videoMobile": ""
   },
@@ -148,7 +148,7 @@
     "cta": "See All Services"
   },
   "fleet": {
-    "tag": "Our Trucks",
+    "tag": "Our Fleet",
     "title": "Every truck you need.",
     "text": "We use our own trucks and work with independent transport partners. Tell us what you need to move, where it is going and when, and we will suggest the right vehicle.",
     "more": {
