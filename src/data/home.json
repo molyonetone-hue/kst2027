@@ -55,12 +55,12 @@
     }
   ],
   "hero": {
-    "title": "Three decades\non the road.",
-    "subtitle": "Since 1996, we've kept businesses moving with our own fleet, delivering scheduled linehaul, commercial transport and event logistics across Peninsular Malaysia.",
-    "eyebrow": "Kasi Transport · Puchong, Selangor",
-    "ctaPrimary": "Request a Quote",
-    "ctaSecondary": "Explore Our Services",
-    "image": "/images/hero-dusk-right.webp",
+    "title": "{years} Years of Keeping\nBusinesses Moving.",
+    "subtitle": "Scheduled linehaul, commercial transport and event logistics across\nPeninsular Malaysia, Singapore and Thailand.",
+    "eyebrow": "Transport Roots Since 1996",
+    "ctaPrimary": "Request a quote",
+    "ctaSecondary": "See our services",
+    "image": "/images/hero-bg-prev.jpg",
     "video": "",
     "videoMobile": ""
   },

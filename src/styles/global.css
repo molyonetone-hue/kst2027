@@ -696,20 +696,7 @@ html.is-loading .odo-col, html.is-loading .hero-lines::before { animation-play-s
 /* Headline words set the same way as the published site: bold capitals, both lines one size */
 .hero-lock { font-weight:700; text-transform:uppercase; letter-spacing:.005em; line-height:1.12; font-size:clamp(1rem,4.9vw,2.4rem); }
 .hero-lines > span:first-child, .hero-lines > span:last-child { font-size:1em; font-weight:700; color:#fff; }
-@media (min-width:1024px) { .hero-lock { font-size:clamp(1.6rem,2.6vw,3.2rem); } }
-
-/* Hero type: a short three-line headline, set very large and tight */
-.hero-lock { text-transform:uppercase; letter-spacing:-.02em; line-height:1.05; font-size:clamp(1.9rem,8.8vw,3.2rem); }
-.hero-lock .hero-lines > span { font-weight:700; font-size:1em; }
-.hero-lock .hero-lines > span:first-child { font-weight:700; }
-#hero-sub { white-space:normal; }
-@media (min-width:1024px) {
-  .hero-lock { font-size:min(calc(4.9vw - 9px),8.8vh); line-height:1.08; letter-spacing:-.025em; }
-  #hero-sub { margin-top:1.75rem; max-width:calc(45vw - 5rem); color:rgba(255,255,255,.78); font-size:clamp(15px,1.25vw,22px); line-height:1.7; }
-  #hero-cta { gap:2rem; margin-top:2rem; }
-  #hero-sub { margin-top:1.5rem; }
-  #hero-cta .hero-alt { border-color:transparent; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; padding-inline:0; }
-}
+@media (min-width:1024px) { .hero-lock { font-size:clamp(1.9rem,3vw,3.7rem); } }
 
 /* Where we run: same layout, dark base with blue accents */
 .cov-colour { background:radial-gradient(ellipse 55% 42% at 88% 16%,rgba(47,107,255,.24),transparent 70%),radial-gradient(ellipse 55% 40% at 0% 96%,rgba(47,107,255,.2),transparent 70%),#0b0d12; }
@@ -953,35 +940,9 @@ a[data-cta$="whatsapp"] svg { flex:none; }
 .faq-it p { margin:0; padding:0 3rem 1.5rem 0; font-size:15px; line-height:1.7; color:#4b5266; max-width:60ch; }
 .faq-it summary:hover h3 { color:var(--color-brand); }
 
-/* Hero photo: eases out of a closer crop on load, then drifts very slowly so it never sits still */
-@media (prefers-reduced-motion: no-preference) {
-  #hero .hero-bg { transform-origin:55% 72%; animation:hero-arrive 6s cubic-bezier(.22,.8,.3,1) both, hero-drift 18s ease-in-out 6s infinite alternate; }
-  html.is-loading #hero .hero-bg { animation-play-state:paused; }
-}
-@keyframes hero-arrive { from { transform:scale(1.12) translate3d(0,0,0); } to { transform:scale(1) translate3d(0,0,0); } }
-@keyframes hero-drift { from { transform:scale(1) translate3d(0,0,0); } to { transform:scale(1.05) translate3d(0,-.3%,0); } }
-
-/* Buttons in sentence case */
+/* Buttons in sentence case (the hero keeps its original capitals) */
 .btn, .ft-btn, .dv-wa, .dv6-wa, .gw-cta, .lg-cue, .lg-close { text-transform:none; letter-spacing:0; }
 .btn, .ft-btn { font-size:.92rem; }
+#hero-cta .btn { text-transform:uppercase; letter-spacing:.02em; font-size:.85rem; }
 /* The header already carries WhatsApp on desktop */
 @media (min-width:1024px) { .float-widgets { display:none; } }
-
-/* Soft vignette over the hero photo, below the text */
-.hero-vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 110% 95% at 58% 52%, transparent 52%, rgba(2,8,20,.32) 78%, rgba(2,8,20,.62) 100%); }
-
-/* Hero: deeper vignette, strongest along the top and bottom */
-.hero-vignette { background:
-  linear-gradient(to bottom, rgba(2,8,20,.82) 0%, rgba(2,8,20,.48) 16%, transparent 40%),
-  radial-gradient(ellipse 62% 66% at 0% 100%, rgba(2,8,20,.82) 0%, rgba(2,8,20,.45) 52%, transparent 100%),
-  linear-gradient(to top, rgba(2,8,20,.55) 0%, transparent 24%),
-  radial-gradient(ellipse 105% 92% at 62% 52%, transparent 52%, rgba(2,8,20,.28) 76%, rgba(2,8,20,.62) 100%); }
-/* Hero text: one neat column anchored bottom left, on a single left edge and rhythm */
-@media (min-width:1024px) {
-  #hero-copy { margin-top:auto; margin-bottom:0; padding-top:0; padding-bottom:clamp(2.5rem,7vh,5rem); }
-  .hero-lock { font-size:min(calc(4.5vw - 8px),8.2vh); line-height:1.06; }
-  #hero-sub { margin-top:clamp(1rem,2.2vh,1.5rem); max-width:33rem; font-size:clamp(15px,1.1vw,18px); line-height:1.7; color:rgba(255,255,255,.82); }
-  #hero-cta { margin-top:clamp(1.4rem,3.2vh,2rem); }
-  #hero-stats { margin-top:clamp(1.6rem,4.5vh,2.75rem); padding-top:clamp(1rem,2.4vh,1.5rem); width:33rem; max-width:100%; justify-content:space-between; }
-  #hero-stats li { padding-inline:0; border-left:0; }
-}
